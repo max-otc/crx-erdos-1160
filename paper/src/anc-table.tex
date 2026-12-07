@@ -1,0 +1,200 @@
+The ancillary folder \texttt{anc/} (archive \texttt{erdos-1160-anc.tar.gz}) holds every script and certificate the proof cites: \texttt{pieces/} holds one folder per piece of the proof, and \texttt{fixes/} holds self-contained folders for the corrected checks of Sections~\ref{sec:w1-small}--\ref{sec:tail}.
+The command \texttt{sh rerun.sh} reruns all $133$ checks and prints one PASS or FAIL line per check; it needs \texttt{python3} (standard library only) and, for four checks, GAP~4.16.1 with SmallGrp~1.7.0 (\texttt{--gap PATH} names the executable, \texttt{--no-gap} skips them).
+A full run takes about $35$ minutes with \texttt{-j 8} (Python 3.9.6).
+\texttt{anc/MANIFEST.tsv} and \texttt{anc/SHA256SUMS} list all $201$ files with their SHA-256 digests; \texttt{anc/ATTRIBUTION.txt} names the one third-party data file (the OEIS b-file of A000001).
+Table~\ref{tab:anc} lists the $180$ scripts.
+
+{\tiny
+\begin{longtable}{@{}l>{\ttfamily}l@{}}
+\caption{Scripts in \texttt{anc/} and their SHA-256 digests.}\label{tab:anc}\\
+\toprule
+File & \normalfont SHA-256 \\
+\midrule
+\endfirsthead
+\toprule
+File & \normalfont SHA-256 \\
+\midrule
+\endhead
+\texttt{fixes/cell\_bounds/out2.py} & c05cd63bd6113ae23d133032df04d777a46a63d2df8406b9443326174620b44e \\
+\texttt{fixes/cell\_bounds/sg25\_audit.py} & 037c43f55271935e58f0ed2465698d4245db92aa65652c538889b66b7f3a7879 \\
+\texttt{fixes/cell\_bounds/sg25\_fix.py} & 6fac603862868027e6326bb3dd3f204f2ac683af958ec1455481e5a5874461dc \\
+\texttt{fixes/cell\_bounds/simple44.py} & 4553d9442eedd377a8beaeb07ce1e2bbad9666cd2d020bebd84c9643e59f5cf1 \\
+\texttt{fixes/census\_m10/census\_small\_groups.g} & dd61fb177bcaadced6b17c34cd51f609c98b49f28cecf59d56952d16386c302b \\
+\texttt{fixes/census\_m10/check\_census.py} & c9d671552b316b69b5689d68b93649a02fc18458e2a7490333314c2b54a75270 \\
+\texttt{fixes/cns\_exact\_m17\_21/cns\_exact.py} & 208a3f88bb3637c0cc6b58cc5b17240eb27dfc6dde5dce52ff71f50625fe5519 \\
+\texttt{fixes/k2\_count/budget\_p3.py} & 903f969ef0f5ae6131ff57ba35f04c235582e71e38bbbd2870d765ebf44bf519 \\
+\texttt{fixes/k2\_count/fx\_verify\_equiv\_sims\_primes.py} & c6820925add56d7616f0fc4083fbe0aad4cf331f8c0050eec40c20eea852965c \\
+\texttt{fixes/k2\_count/fx\_verify\_mid\_primes\_patched\_check2.py} & 75d3df4b958c60384066cc0dd70f3bbe9d93e47807bc2717974b8f1c808a0fa7 \\
+\texttt{fixes/k2\_count/fx\_verify\_mid\_primes\_r2\_patched\_check2.py} & 628249178d385549b33aeca5d880482f3ff5589d2203dd34f1b3bb296b45b734 \\
+\texttt{fixes/k2\_count/fx\_verify\_rel\_branch\_block1.py} & aaceda24bd9bdeaedc04da7aae6f943c640d3273e3a4fae643bbecb9608f3b4d \\
+\texttt{fixes/k2\_count/fx\_verify\_thm35\_patched\_check2.py} & e56bb68d7270547d185046c685cedbc8f84ed464c757a9902f457f97f4fe83eb \\
+\texttt{fixes/k2\_count/make\_patched.py} & 72c92524d4cef76c0581c37b82d7d210a0b635cbf82982f2b65f0def29cc6057 \\
+\texttt{fixes/k2\_count/verify\_hs\_count.py} & 72987083bf0550a1baaf9db17a6c65edece05a861f5fb3f51a09da6c704b2f75 \\
+\texttt{fixes/k2\_count/verify\_i0\_strata.py} & a9aa6cff5576f632da5d2bcb0622d32f02b3f6e15dce7744d339ee04a0aea1ac \\
+\texttt{fixes/large\_r/verify\_large\_r.py} & a5092ef09cbefa99d7b164101fee18b89492ac7900144e410819c4985352530b \\
+\texttt{fixes/lemma41/lemma41\_consts.py} & 9a335adbadbb5827ca6eb3c09ba2567c2d0d5204f37cca29b0a627e9b0f7d513 \\
+\texttt{fixes/log2\_table/check\_log2.py} & e3d5abc0d25dc1c5518ac65b99cb165c36588eb23f7fc73b85b57aa5351d925d \\
+\texttt{fixes/m110\_245/tail\_c5.py} & 10a54aee811b623dfe5c6ccb34a56f21c5151aa12445080c6fef72bfbb51727a \\
+\texttt{fixes/m110\_245/tail\_c5bx.py} & cf5e3c1285a3888e2831f201eb681b28ec086b5707c64a20ac972bb3b0f205f6 \\
+\texttt{fixes/m110\_245/tail\_c5lm.py} & de50e1fece8b22ef6c7d417d6100d0bd8e70c845357d3690c9162645b57a171c \\
+\texttt{fixes/m110\_245/tail\_m121\_fix.py} & e30df28e964458aeddea85209be077cd310f6c69d8277f050bd53c9e60b2b786 \\
+\texttt{fixes/m42\_75\_partA/make\_low.py} & 239c4da1b5424ba117ba387e6f5be8358546469428ae4e79b75bf3b6b842b37c \\
+\texttt{fixes/m42\_75\_partA/make\_lowns.py} & ccdb3c29074d72ef373388d900c5f1f54e83598ada72bfb284757a575c2547d9 \\
+\texttt{fixes/m42\_75\_partA/make\_w4275.py} & a825933806f50cd2c480fdbba39791d4aa35149d9254eab1644e80e4726be58c \\
+\texttt{fixes/m42\_75\_partA/verify\_low\_m42\_75.py} & c85ad06bb75e64593532d219e0c2b38b94320d59014e9af01f930db7966eff0c \\
+\texttt{fixes/m42\_75\_partA/verify\_lowns\_m42\_75.py} & 9daa1d1d1c5428de0efc2e8acd2680f8bc1f14e618fafc0e604e90e48eab873c \\
+\texttt{fixes/m42\_75\_partA/verify\_w4275\_m42\_75.py} & 2ff6f3ca15f67d3c3a8e2e985aed136936636418c2c3c1a70f8677a3963c0913 \\
+\texttt{fixes/m42\_partB/s42T.py} & 3a2d96e2212e87d115e7dcf6cf73f1aa5e76ff934e5c00af53d94b1db32fc664 \\
+\texttt{fixes/m76\_120/check2a\_high.py} & a8d0801b871beb12f02e7aa3bd5adbbb11615d2dc0d51a630dedb8c9165378d1 \\
+\texttt{fixes/m76\_120/make\_check2a\_high.py} & 480da3af16e8ae6f83633c803c7b3c3c671c9f090de77ed3b4796efcebd6c6b2 \\
+\texttt{fixes/m76\_120/make\_win.py} & 59af7de992eec438b00b68c75ab4bc2bf94416f5f8798db276725ead47a07235 \\
+\texttt{fixes/m76\_120/make\_winns.py} & db6e666652cae8d2dd8704573566eef1b8457d46cbd0f4a2a4212758c54f6c6c \\
+\texttt{fixes/m76\_120/make\_winp.py} & 7e89c5d909398d09d21a5c02080ff2449ca63a183936560688f76265a116aa90 \\
+\texttt{fixes/m76\_120/make\_winp\_high.py} & daf9d04b66f921549db87f5fe3dad4f71dd328752ac7740c5daff9873969fc57 \\
+\texttt{fixes/m76\_120/p70\_85f862bf.py} & da6d8ac6ad1cb3b0f5988370e7a67adb42c50c29642e991649adc2b8865e9388 \\
+\texttt{fixes/m76\_120/win.py} & 8e28a7beb755042ca021393325d9f007b19cb600c481fc89a90beb3d533e5374 \\
+\texttt{fixes/m76\_120/win\_block.py} & fb69973ab21877b6ba667251b3ff8488cf8bae006bc2e0fbd612699810f95389 \\
+\texttt{fixes/m76\_120/winns.py} & 369f5e649dbca84d22a5c742cc9635cf967ac8b182c41efaa9aa868cf408d6d2 \\
+\texttt{fixes/m76\_120/winns\_block.py} & 16c32331b3e8ebb26068c0b765f4eae8d194edc7294f297ae29ae7adbec66097 \\
+\texttt{fixes/m76\_120/winp.py} & 626ad9f1fef2f7799288924c64e48c1b5baa427d8a40bfd97074d50af501feb1 \\
+\texttt{fixes/m76\_120/winp\_block.py} & bc55b4e6ed929d8df2911daf9eb4fcc18cd0e2d385e833c587a8b3f21fa91b3d \\
+\texttt{fixes/m76\_120/winp\_block\_high.py} & 6889ead2fc02c01570ee4459713becf4983adeb3d06573fdce0e59416d7f9c61 \\
+\texttt{fixes/m76\_120/winp\_high.py} & 4784d21567b787ea19d506d60506a9c43e12f53cb0393476606e605062885b9e \\
+\texttt{fixes/modcls/check\_modcls.py} & fd78b65b320cf3247f51c3bf0eb680ddfd84800d954dfc4affd192ef61e43430 \\
+\texttt{fixes/n1\_h1/n1\_h1\_cert.py} & 0f5974b30084cdeb017e11b38b6ffe21bf2a21b4ee671685f619440d994768c2 \\
+\texttt{fixes/p102\_refined/verify\_thm37\_fixtc.py} & d7983138226ece607e564ac9f9f37c0bdbace684afe5fb96d57a4b147992babb \\
+\texttt{fixes/p22\_m11\_13/p22\_fix\_n3.py} & 37bbe2490ee46363029d1714bcb2d0dae0ef9435027bf81c97f00ed0ba23d9ce \\
+\texttt{fixes/ratio\_lemma/check\_ratio\_lemma.py} & 93cd76e826abc6ebf87f60028ad713b825623f9cbf7bdea4f2f5adec615d4159 \\
+\texttt{fixes/ratio\_tables/check\_ratio\_tables.py} & 91058ee35c6028f38ba9bee29cc6e83f755000133d435de818016741cd1d8a61 \\
+\texttt{fixes/rc\_exact/rc\_exact.py} & 031700fc98d476c1ec154b25a6a8d83047e6c098e7945ded6ee08541b893c9c7 \\
+\texttt{fixes/suxia\_explicit/check\_sx\_wide.py} & d66a2a97370590fec5aee6586e63f8be8aaa266915fa740157c9f5d491cf110e \\
+\texttt{fixes/suxia\_records/check\_sx\_wide.py} & d66a2a97370590fec5aee6586e63f8be8aaa266915fa740157c9f5d491cf110e \\
+\texttt{fixes/suxia\_second/sx\_explicit\_check.py} & 8969b544b9184d9c13b9c1b1ce23ab0f62d257e5e74a17624ddbfa94d6150238 \\
+\texttt{fixes/sx\_equiv/apply\_eq2.py} & 35f6fbbbf9fc0a211173e446a7fb23a182a95ce700d0dbe41a68bd8b5083dd5a \\
+\texttt{fixes/sx\_equiv/check\_eq\_overheads.py} & 583380e9836893e0be2256d981c6a7038ad5c9f88408d28cc03e6d50dec1ea4d \\
+\texttt{fixes/sx\_equiv/check\_odd\_table\_p101.py} & 5fd93fca7c5ed6291e81d04fc37eb100f653745b8c8354f40a77398cb5246513 \\
+\texttt{fixes/sx\_equiv/make\_nosav.py} & faed772aef00e50d8e53c766c0c59beea0ad66f9bfce2425656ca0be0983ce20 \\
+\texttt{fixes/sx\_equiv/make\_p101\_eq.py} & c5efba0934a037ad79956a8a28fbbb1da6fa2096edb507b24e7ac811b68bbafe \\
+\texttt{fixes/sx\_equiv/make\_t3mid.py} & 00d17ea1ab08d78a20f5a47665b61d96b9735f8881457d7d177efe644b39762b \\
+\texttt{fixes/sx\_equiv/p104\_nosav.py} & 5f4d16dc64957dc30b8dbb474a05dcaca7668ff0cc3562c9efb18fdca64f6f92 \\
+\texttt{fixes/sx\_equiv/p105\_nosav.py} & 2972e4dfdd2ba573f865fc48e8c2493d5b9377b6d35e01dbaee9fef53f3878af \\
+\texttt{fixes/sx\_equiv/p107\_nosav.py} & 4ea26fe51796c85e94b3e1fa9d10f458a55c2e158c5ae1acb91df030b7abf23e \\
+\texttt{fixes/sx\_equiv/tail\_c5bx\_eq.py} & 41d5dc8a9039d4da577b093ffcd0251c092b9a32bf9c4c69758b7e4f45539fe0 \\
+\texttt{fixes/sx\_equiv/verify\_sx\_part5.py} & 9da0a7d204f84c1404432573687e6dc373b62db0a01422d7ea8a4724aff884f3 \\
+\texttt{fixes/sx\_equiv/verify\_t1\_mid\_eq.py} & a36a968971326bbf3552242aaf71a4102f27c86ddaffdb2b565e361805ea8774 \\
+\texttt{fixes/sx\_equiv/verify\_t3\_mid\_eq.py} & 14e4b624aa3b59f7af7297855eb9441ec2158ffc41e2091b0cf1836553e96e70 \\
+\texttt{fixes/sx\_equiv/verify\_thm38\_eq.py} & 7292894207c4a7775b5ad105c331872dcef183ae99597ea7018c8297733bf72b \\
+\texttt{fixes/sx\_sims\_count/sims\_count\_checks.py} & 83821a76dd3b9e5461ccbc1f22628de9d5039c78fed25bd85814e393b0e328cf \\
+\texttt{fixes/sx\_strip\_inputs/strip\_inputs.py} & 6af51d8bd3c1b8e92e3f3a4d73cc0cf15845e6403dab8ed3427add1be395d682 \\
+\texttt{fixes/t3count/check\_t3count.py} & e54a1cd2af7c5c4afba462291593df27e3713442f171641ef1efaf434674bc4c \\
+\texttt{fixes/twisted\_char2/d2.g} & 0c39799e9dacbe461361ddc9f314fecd12a701383bd91d39209c7d6a5210c067 \\
+\texttt{fixes/twisted\_char2/roots.py} & 6c5f18793aa6717b5a3598ee7a400f70817af2a6141539c5d5e3375573a3b9f5 \\
+\texttt{fixes/twisted\_char2/twisted\_tail.py} & 798deb09ddff132303781976d9ad4fbdec2f32446e50389c92aa0176adc67e32 \\
+\texttt{fixes/wide\_large/check\_wide\_large.py} & fe7dabfd19c41b5d70329aa35c3838e8a61b963764296da205b1798f55091183 \\
+\texttt{fixes/window\_m17\_41/census\_check.py} & 2b629e1faeae04a007a1b5d814c131c179e6db34010d49609ef88f3b32fcba68 \\
+\texttt{fixes/window\_m17\_41/census\_embed.py} & 394ac42792a85779091e4a362c4b5f659662f163073cb07b11e4df02646eaaf8 \\
+\texttt{fixes/window\_m17\_41/check\_T.py} & 08e6a2738d91432c20e1cb0217b815c754a720a3226adaf640acfc47c8a761d5 \\
+\texttt{fixes/window\_m17\_41/check\_s.py} & c21eb26c230f33f500231f230f730066366a5b90134cb8a880b968ea0497599d \\
+\texttt{fixes/window\_m17\_41/in\_thm47\_85f862bf.py} & da6d8ac6ad1cb3b0f5988370e7a67adb42c50c29642e991649adc2b8865e9388 \\
+\texttt{fixes/window\_m17\_41/make\_s.py} & 917bebabf33493635b6bb187353b707e0741eecc4183a4a3c20b9b664354a89d \\
+\texttt{fixes/window\_m17\_41/rebuilt.py} & 52f2b001a511a56cfad063d32965d0e8f54f928e5b7e13a8af46f74b35742970 \\
+\texttt{judge.py} & 14c4645c1a6cc27f059e1c12035f7d32d0efc6e26c654eec56b7100d0b0815b4 \\
+\texttt{pieces/P03/t1.g} & 90f7e4ba2fe8c51207c8266aa1550396884caf65fae2eccd3ac68d812e4d1ca2 \\
+\texttt{pieces/P03/u2tab.py} & bf98c11fb4b4aa16cd1687b367c5499a2cf85f5c24828aafbddc1b5cb30fd82a \\
+\texttt{pieces/P04/make\_u357\_t3.py} & 87ba109b612c6cd46e7923ad4b34c5f454a3cae2a9c9d093ab2a8455090bbfc7 \\
+\texttt{pieces/P04/t2.g} & e93186c660feca56f4fe453f7d70da31b8cfe17c86bd3942ac94b9148af943a9 \\
+\texttt{pieces/P04/verify\_u357.py} & a0bca923abd1bb01e3560628da2ed132ec931f698b8f653d2056c32441c0c243 \\
+\texttt{pieces/P04/verify\_u357\_t3.py} & ec81f642a0c8c52a6e2097c1807c507328d47b459065acedbf199f42a6b588a6 \\
+\texttt{pieces/P05/census\_embed.py} & 394ac42792a85779091e4a362c4b5f659662f163073cb07b11e4df02646eaaf8 \\
+\texttt{pieces/P05/gap/h.g} & 3aa4e8836b4d05d5747e57d62aab85089aa273406ef33f199a9cfa2419cca475 \\
+\texttt{pieces/P05/gap4/t4.g} & efbb12a7cb02c8b35638e7d08bbb21dd37fed9ada5f2df320605031b5fa9a4fa \\
+\texttt{pieces/P06/census\_embed.py} & 394ac42792a85779091e4a362c4b5f659662f163073cb07b11e4df02646eaaf8 \\
+\texttt{pieces/P06/check\_s.py} & 88b132f9183f1a3128997a58984a0de88ba7d3c2e5f58bc2ff4c0fc93c325344 \\
+\texttt{pieces/P06/make\_s.py} & 917bebabf33493635b6bb187353b707e0741eecc4183a4a3c20b9b664354a89d \\
+\texttt{pieces/P06/types\_T.py} & 1abffe25c6eb2391d1b2e22f2be01ee5d969805867dd8acfbc20880f76c7fb25 \\
+\texttt{pieces/P06/types\_T\_400.py} & c2f78d7a3480f92e7f21f954ec51b222bb79f614f5b00b38275a68100442ea93 \\
+\texttt{pieces/P06/verify\_thm49\_window\_m17\_41.py} & b861589e0da96f3473da6d5d25fb3021cdf829ad06d7ad944f051d51aa672566 \\
+\texttt{pieces/P100/patch\_58\_2a\_robust.py} & 19a2be877b4c761e907ea2dae3c8a4dd1392afe90a6c1113ef7ee342de41aefa \\
+\texttt{pieces/P100/patch\_thm39\_check3\_r0.py} & d1c73c9484215a739c3d1c9b364ef8ea4b85cddc372cb525cc79312ab0ff3763 \\
+\texttt{pieces/P100/verify\_thm39\_all\_n\_m96.py} & 84144c3c60c4faea70518030f4d75de2d1a6cfa132226d5d0c9bc5f74fe6ce9f \\
+\texttt{pieces/P101/recheck\_thm38\_airtight\_g2.py} & 3b3ad5bf24826367e4420cfef36284110200e0bcaebb5e4aa08dae7b9337e73b \\
+\texttt{pieces/P101/verify\_thm38\_all\_n\_m121.py} & 0c6eccaaef14dd318038c311063971a7aa5c3725bdf2bbe8c11e6ab19dc49f8c \\
+\texttt{pieces/P102/verify\_thm37\_all\_n\_m246.py} & 8711ce15b07c412c1b315bf652e24b82ed01cb5a5aaa03d8ab070514936ec2ce \\
+\texttt{pieces/P103/verify\_thm36\_all\_n\_m486.py} & a2b66b7cdfbc754773ed68ee4049a2642526d7e79d0f4ec02b05feb1fd93f3f5 \\
+\texttt{pieces/P103/verify\_thm36\_patched\_check2.py} & 6b98b46763efda95cdeae800b120b4244ccbd72b2fda35e7b23a7c23ebf90055 \\
+\texttt{pieces/P104/verify\_thm35\_patched\_check2.py} & 428e6c01e5bd9e8b5e793d2a61da90edd24dfc039bacb736d735175aa7ff9e3e \\
+\texttt{pieces/P104/verify\_thm35\_primes\_m190\_i01.py} & 99260db4ca06a7e8f2641c22815399aa0f8aff9ffb7045fcf7e97cd3952e95b1 \\
+\texttt{pieces/P105/verify\_mid\_primes\_r2.py} & 183b7da4c1346d45b1f9eb3fe8e407c7e98828137d2bb790c7f04722eb2bd179 \\
+\texttt{pieces/P105/verify\_mid\_primes\_r2\_patched\_check2.py} & ee61537db97763d273008893f3459966c75c11ce6b39ca6be028d0bee9201093 \\
+\texttt{pieces/P106/verify\_mid\_primes.py} & e51d9233fad5a36fba73ff731fdee1d9fa70047408212f821538566d66d38a1c \\
+\texttt{pieces/P106/verify\_mid\_primes\_patched\_check2.py} & da6ce3c0a163717fc7ef3b1bc40bf19bfd9aa1850d088b4b7edc6e531eeb89dd \\
+\texttt{pieces/P107/verify\_equiv\_sims\_primes.py} & 2ad6fa294034da0e76524f2d38edda65de52d21065730649698fb1dd11d34584 \\
+\texttt{pieces/P108/verify\_sb\_g1\_exact.py} & a7497835e0f8b554a9b27cc4e42483cc24793c91eb6848401ad37d9a3221b6d9 \\
+\texttt{pieces/P109/verify\_mid\_i01.py} & dc4b456a6037a28a68f0cca7d8db0878cf1ff790cd5bc427e4aa6485d2b3d414 \\
+\texttt{pieces/P109/verify\_mid\_i01\_patched\_check2.py} & a2e5479e1553d194a81907883320d97b2394bf2cd95c4b8d8018a94e390473dc \\
+\texttt{pieces/P140/verify\_all\_n\_m595.py} & 650eb1ec1a5a01d7baa7fa783cfc80019ffad757bfa9ff0ebb64e88fb40dabf8 \\
+\texttt{pieces/P141/verify\_zero\_strip\_i1\_and\_p57.py} & 40589fb01610fed576e523d03181f31b6aa350db80cee1b5644b2d01c4b37923 \\
+\texttt{pieces/P142/verify\_all\_n\_m1056.py} & 62e458051536aa92c7939d0c1e6f67aa5635449041ffd0ed206d158cd2021a52 \\
+\texttt{pieces/P143/verify\_block2\_universal\_6k.py} & 7f85551edb42577c23b7f3fc70eaf818b18039a15be9e852aab5ddbed5cdcc94 \\
+\texttt{pieces/P144/verify\_c71\_a0\_1043\_omega2.py} & a61704628a268accec89c9e42fd545c1b236dad06c3d5d2eaacc20d52691fe26 \\
+\texttt{pieces/P155/verify\_sf1\_large\_r\_8k.py} & d28af3e03e928e3ad51626fd75fae1a9a5ade55e314c59142b957cc60a055c25 \\
+\texttt{pieces/P156/verify\_milestone1\_240k.py} & 9827b5b1580ff422fa67e57111a89a95b52a0273f0cb3b4ba6644db489765161 \\
+\texttt{pieces/P157/verify\_large\_r\_68\_and\_m1\_840k.py} & abc5f500b7490c5e5038c2ba96e5b0e95710cea1ab8871c131f347ff07475f9e \\
+\texttt{pieces/P158/verify\_milestone1\_5m.py} & 9f1bbfdb641a7fc6e5bba184ef59424ea1273798b97de65515bd7867fdf6d18e \\
+\texttt{pieces/P159/verify\_omega3\_and\_large\_r.py} & 16463900a9b88d012aea744a125e0d835ba2589f44b49be2087f1912c6b0df9d \\
+\texttt{pieces/P175/verify\_rel\_branch\_block1.py} & d415ebf3cf0719c2a9e38849ef54bf41d9a5732cb7d4c35a032428d660a8ba68 \\
+\texttt{pieces/P177/t1t2\_param.py} & 41ae76872b8cc4f02f652cec8957168252aacf271ca99195048540f24d4707c2 \\
+\texttt{pieces/P177/verify\_stab\_fibre\_allp.py} & ba5ca085cc783b091804a81462a79b3f22ff9278485dd6b3d373b691042ae945 \\
+\texttt{pieces/P178/verify\_stab\_fibre\_t1t2\_m502.py} & 02994712d81db01e6d926e8ac657933b10184daa3dca6c6a8011611de0750f33 \\
+\texttt{pieces/P179/verify\_q3\_type3\_m837.py} & 44dfec370245150f4be31623b1acd854d47941550072cae88342f937c0fb29e7 \\
+\texttt{pieces/P180/verify\_milestone1\_5e7.py} & 3f3882689f19f56999b26efca094cd6c5ba27a416ea21dc569e66f02fadc98ef \\
+\texttt{pieces/P21/check.py} & d9500bb32281197d4e17252d8e1b786e901765b425a70421fa6858a5f5604fb9 \\
+\texttt{pieces/P22/verify\_census\_free\_m7\_13.py} & a60877bba83f03c7907da1a9d3a64298f59e97591920f91a9d8e454893413ca1 \\
+\texttt{pieces/P24/verify\_cert\_env\_m12\_16.py} & 4c4677dfcd5ad0ed02bff1f5b20bdbaf6ac1525777a462c0957cbf70faf61361 \\
+\texttt{pieces/P25/verify\_lean\_wall\_repair.py} & 9e1f2c713851af7fde849d57d6bbc38fbe94ddd2512dc8e804f73d240a1bdaa9 \\
+\texttt{pieces/P41/composite5.py} & e315485a2709e272d881d3b8f93f5a44b139b7bd075add9aa2ea11b62018de7c \\
+\texttt{pieces/P41/residual.py} & 712862b16e15b6c16907031406c6ee6aca257a866dc0ffd7c8b8d4074162b982 \\
+\texttt{pieces/P41/thresholds.py} & b0c0b2caf0bf24a4bc985eb925e599f2a5288c45ed7406ba7e1266e576558927 \\
+\texttt{pieces/P42/check\_pp.py} & 7e233279e811cd37d045967f4017b6dba86e552b600ce1f3f6e5a2363a319422 \\
+\texttt{pieces/P42/judge.py} & 14c4645c1a6cc27f059e1c12035f7d32d0efc6e26c654eec56b7100d0b0815b4 \\
+\texttt{pieces/P43/check.py} & 5489b454c0a2ccebe1b6fe9b5516b0dfc8c6062b250a59a7f1cfa3dd70535f5b \\
+\texttt{pieces/P43/judge.py} & 14c4645c1a6cc27f059e1c12035f7d32d0efc6e26c654eec56b7100d0b0815b4 \\
+\texttt{pieces/P44/residual.py} & 5a0628bcbd354cba42bb1dc6af097f0b0c683574d037b1732841afa9f673f5c1 \\
+\texttt{pieces/P44/thresholds.py} & 2d55cd1b86db20328fbd0edad352bee182e76463bf905ede7f68328a9551ffd3 \\
+\texttt{pieces/P45/verify\_wide\_slice\_m25.py} & 647e56dd41b5c928fa8df2d35f2e51983a0fc74084753ec7a1725934f8033b99 \\
+\texttt{pieces/P46/verify\_wide\_slice\_m22.py} & d92b990b0934159ef9fe8463511c239d0eb2edc232224a780ef87e362e114b73 \\
+\texttt{pieces/P47/verify\_wide\_slice\_m17.py} & 7070a1a7639f979c59612100e91baa8ac34fe3716fd4cfdbc316269c956862d6 \\
+\texttt{pieces/P48/verify\_wide\_slice\_m12\_all.py} & 09ae6f510d30d83d79066a1ced7cb8c367efcf9fab484be2ab0f161444ffacec \\
+\texttt{pieces/P50/verify\_class2\_q3\_m12\_all.py} & ebc40a3d3c58c4064ae0082c45807eddf6def96f44f9812e8d4f0038ed8028b0 \\
+\texttt{pieces/P51/verify\_class2\_q3\_m24.py} & c2bcb993e4dfbb6dab71d92ed004733e01e9d2104d5e079508bdfa1df356fa40 \\
+\texttt{pieces/P52/verify\_aut\_bounds\_1\_exact.py} & f81e832a5268cfe184aa3b843298a61fb5b647ab20485250951905e09e578131 \\
+\texttt{pieces/P70/make\_thm47.py} & 387265ed46e2c3d0268dc25e52b4fb6d62b5d56013c0df06d3ac460bb9f4e25b \\
+\texttt{pieces/P70/verify\_thm47\_all\_n\_m42.py} & da6d8ac6ad1cb3b0f5988370e7a67adb42c50c29642e991649adc2b8865e9388 \\
+\texttt{pieces/P72/make\_thm46.py} & ce1928df5b661cfe03466b57f2a1fb554861d189580a3d08205aca1ba28e668d \\
+\texttt{pieces/P72/verify\_thm46\_ratio\_m49.py} & 111aa5011baaee024824df47474b1613c4b331198c3759456d37244222714d24 \\
+\texttt{pieces/P73/make\_thm46.py} & ce1928df5b661cfe03466b57f2a1fb554861d189580a3d08205aca1ba28e668d \\
+\texttt{pieces/P73/verify\_thm46\_lc\_m54.py} & 7ae4453dc24ccd7b431a8804f8506a6f9eca2817b7a272e13ba595f8609ea2f6 \\
+\texttt{pieces/P75/make\_thm45.py} & f98947b88ad0d657d312f78e21fa6fa7421bd645f7ed320ce20b57e1ae0a498e \\
+\texttt{pieces/P75/verify\_thm45\_all\_n\_m55.py} & ca12cc17ca9a3764645cba39bc30ec168391a716cfc5e51d6b0e374694f937bf \\
+\texttt{pieces/P76/make\_thm43.py} & 174adaba49a79f52b6ad4e8b1a1e585e2b0a8c87ca6548f8ed23495d7865680c \\
+\texttt{pieces/P76/verify\_thm43\_all\_n\_m70.py} & 0b28c1ff4aed2f46b4588b6730bd346f75a3a459e895ceca4452fa68724835c9 \\
+\texttt{pieces/P77/make\_thm43.py} & 7bac1feabec64d3e2a5316abb294c67f2dc261c0f18215499aebcab45d82d242 \\
+\texttt{pieces/P77/verify\_thm43\_all\_n\_m72.py} & 70febd29385366fb9ffec8aacdca37379bf80a1318181a6a6999fea240397b45 \\
+\texttt{pieces/P78/c3tail\_m.py} & 3c226df177c58d18a81cc3e8f571aca9a6621328495f58265d44711661c85f03 \\
+\texttt{pieces/P78/p3\_conservative.py} & 6b8a2fe6ec3b9c5814616e1e3afb511d11fd91ff0de42481ab624f2b12139ad4 \\
+\texttt{pieces/P78/probe\_l5.py} & 97f09b9bfe8e75e08ca39e75c55826bbbd58f74a90a1577a8a99042fa83f742a \\
+\texttt{pieces/P78/probe\_new2.py} & 8552bb44b242800da5c5a68e16706d5e765796772393129ca63cc57ada34e4a6 \\
+\texttt{pieces/P78/t2\_test.py} & 82b32669de893dfbee7808003a41286df2bb35b1b0c88d0c6e466b10c853cf06 \\
+\texttt{pieces/P78/tables41.py} & 21d1b5fb9dcdbebea952b7001fb69cdcba3e8de75f89cc9f9a33225be61724cc \\
+\texttt{pieces/P78/verify\_p3\_all.py} & 9399258620df5949ed47d8149268a1f325ea879d88c12b82cdbacf7e2ace4430 \\
+\texttt{pieces/P79/make\_thm42.py} & 30d0be745c491be00dd3bf016cf7328318a918bf436f32a5cbad7b8ffb574c1f \\
+\texttt{pieces/P79/verify\_thm42\_all\_n\_m76.py} & 38c0b5e760d7ec37cb00f7debb3b498fecabaf448e2d88b7ded0ff5dbe2bd74b \\
+\texttt{pieces/P80/make\_thm41.py} & d654081035a717203c9447ebd8ffa8a33e53d0517d94efce0c71641ed1773c7b \\
+\texttt{pieces/P80/patch\_thm41\_2a\_robust.py} & eafa077563de6cd2bb2093752fcb1b170b046a6bf8d3b8ab47b73a6a5b84ccb8 \\
+\texttt{pieces/P80/patch\_thm41\_check4\_r0.py} & de22d3bfcb20815e2080929f6077498c2b13f7f7bf0db5062703689dd4464415 \\
+\texttt{pieces/P80/verify\_thm41\_all\_n\_m77.py} & 5972d426763db1939753757c4ab0ef0601b42d5c251f43bbd206f1a44db9ce4a \\
+\texttt{pieces/P81/patch\_thm40\_type2\_p57.py} & 7e96e1aa69b3f3c5405bbf5f48f698a6566cc88dee3e032240b6128b2cc40f2c \\
+\texttt{pieces/P81/verify\_thm40\_all\_n\_m85.py} & 76af4db4590a9a7d5cf42f1dff12f8461cd403e80984bccde546991f8d6bbeb2 \\
+\bottomrule
+\end{longtable}
+}

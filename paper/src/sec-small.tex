@@ -1,0 +1,311 @@
+\section{Groups of order at most $2^{16}$}\label{sec:w1-small}
+
+This section proves the main theorem for $m\le 16$.
+
+\begin{theorem}\label{thm:small}
+For every integer $m$ with $2\le m\le 16$ and every integer $n$ with $1\le n<2^m$, $g(n)<g(2^m)$.
+\end{theorem}
+
+The proof has three ranges. For $m\le10$ we compare the values of $g$ in the SmallGroups library (Subsection~\ref{w1:ss-census}). For $11\le m\le13$ we prove an explicit upper bound $\mathrm{UB}(n)$ for every $n$ in the top dyadic interval, without published values of $g$, and compare it with the lower bound of Lemma~\ref{w1:lem-higman} (Proposition~\ref{w1:sb-main}). For $14\le m\le16$, odd and wide $n$ are covered by Theorems~\ref{thm:odd} and~\ref{thm:wide}, and the narrow $n$ by Proposition~\ref{w1:sc-main}. Remark~\ref{w1:rem-noncirc} explains why there is no circularity.
+
+\subsection{The lower bound}
+
+With $L_d(2^m)$ and $L_{\mathrm{best}}(2^m)$ as in Definition~\ref{def:Lbest}, put $L_{\mathrm{sum}}(2^m)=1+\sum_{d=1}^{m-1}L_d(2^m)$.
+
+\begin{lemma}\label{w1:lem-higman}
+For every $m\ge2$, $g(2^m)\ge L_{\mathrm{sum}}(2^m)\ge L_{\mathrm{best}}(2^m)$.
+\end{lemma}
+
+\begin{proof}
+Fix $d$ with $r=m-d\le s_d$. Lemma~\ref{prelim:higman} gives at least $\prod_{i<r}(2^{s_d}-2^i)/(|\operatorname{GL}_d(2)||\operatorname{GL}_r(2)|)$ isomorphism classes of groups $G_B$ of order $2^m$, and a number of classes is an integer, so there are at least $L_d(2^m)$ of them. In the proof of Lemma~\ref{prelim:higman}, $\Phi(G_B)=N$ and $G_B/\Phi(G_B)\cong\mathbb F_2^d$, so every such group has rank $d(G_B)=d$ (Theorem~\ref{prelim:burnside-basis}). Groups of different rank are not isomorphic, so the classes counted for different $d$ are distinct. The elementary abelian group of order $2^m$ has rank $m$ and is not counted for any $d\le m-1$. Hence $g(2^m)\ge 1+\sum_dL_d(2^m)=L_{\mathrm{sum}}(2^m)$. Each term is non-negative, so $L_{\mathrm{sum}}(2^m)\ge L_{\mathrm{best}}(2^m)$.
+\end{proof}
+
+Exact values used below: $\log_2L_{\mathrm{best}}(2^m)>50.48$, $69.52$, $94.53$, $122.53$, $156.55$, $197.55$ for $m=11,\dots,16$. They are computed in exact integer arithmetic by the scripts of Lemmas~\ref{w1:sb-script} and~\ref{w1:sc-script}.
+
+The groups $G_B$ of Lemma~\ref{prelim:higman} are classified by subspaces of quadratic forms.
+
+\begin{lemma}\label{w1:lem-cl2}
+Let $V=\mathbb F_2^d$ and let $S$ be the space of quadratic forms $V\to\mathbb F_2$, of dimension $\binom{d+1}2$, with $\operatorname{GL}(V)$ acting by $(g\cdot q)(x)=q(g^{-1}x)$. The isomorphism classes of groups $P$ with $P/\Phi(P)\cong V$ and $\Phi(P)$ elementary abelian of order $2^s$ and central are in bijection with the $\operatorname{GL}(V)$-orbits on $s$-dimensional subspaces of $S$.
+\end{lemma}
+
+\begin{proof}
+For such $P$, squaring induces a quadratic map $Q_P\colon V\to\Phi(P)$ whose values generate $\Phi(P)$, because $\Phi(P)=P^2$ for a $2$-group and the commutators are the polarisations $Q_P(x+y)+Q_P(x)+Q_P(y)$; let $\Sigma_P=\{\lambda\circ Q_P:\lambda\in\Phi(P)^*\}$, an $s$-dimensional subspace of $S$. Every group of this kind is some $G_B$ as in the proof of Lemma~\ref{prelim:higman} (choose $B$ upper triangular with $Q_B=Q_P$ in a basis), and every $s$-dimensional subspace of $S$ is some $\Sigma_{G_B}$ (choose a basis $q_1,\dots,q_s$ and $B$ with $Q_B=(q_1,\dots,q_s)$). An isomorphism $G_B\to G_{B'}$ induces $(\alpha,\psi)$ with $Q_{B'}=\psi\circ Q_B\circ\alpha^{-1}$, so $\Sigma_{B'}=\alpha\cdot\Sigma_B$; conversely, if $\Sigma_{B'}=\alpha\cdot\Sigma_B$, there is $\psi$ with $Q_{B'}=\psi\circ Q_B\circ\alpha^{-1}$, and since $Q_B$ determines $B$, the map $(x,w)\mapsto(\alpha x,\psi w)$ is an isomorphism $G_B\to G_{B'}$.
+\end{proof}
+
+\subsection{Orders below $2^{11}$}\label{w1:ss-census}
+
+For $n\le2000$ the value $g(n)$ is in the SmallGroups library \cite{BEO2002}; for $n=2^{10}$ the library stores the number only, and its value $g(2^{10})=49{,}487{,}367{,}289$ is the count of \cite{BEO2002} as corrected in \cite{Burrell2022}.
+
+\begin{lemma}\label{w1:lem-m6}
+For every $m$ with $2\le m\le10$ and every $1\le n<2^m$, $g(n)<g(2^m)$.
+\end{lemma}
+
+\begin{proof}[Check]
+The GAP script \texttt{fixes/census\_m10/census\_small\_groups.g} prints $g(n)$ for every $n\le2047$ that the library covers, which includes every $n\le1024$ (GAP 4.16.1 \cite{GAP4}, SmallGrp 1.7.0 \cite{SmallGrp}).
+The script \texttt{fixes/census\_m10/check\_census.py} reads this output and asserts $g(n)<g(2^m)$ for every pair $(m,n)$ in the range; both exit with status~$0$.
+As a control, the same script compares the library values with the OEIS b-file of A000001 \cite{OEIS}: the two agree on all $2{,}043$ orders that both contain.
+The least ratio is $\log\bigl(g(2^m)/\max_{n<2^m}g(n)\bigr)=1$, at $m=2$.
+\end{proof}
+
+The same b-file gives a second proof for $m=11$: its largest value of $g(n)$ for $n<2^{11}$ is $g(2^{10})<2^{35.6}$, far below $L_{\mathrm{best}}(2^{11})>2^{50.48}$.
+
+The lower bound of Lemma~\ref{w1:lem-higman} cannot replace the published values for small $m$: $L_{\mathrm{sum}}(2^5)=7<15=g(24)$ and $L_{\mathrm{sum}}(2^6)=20<52=g(48)$.
+
+\subsection{Tools for $2$-groups and for the orders $3\cdot2^a$}\label{w1:ss-tools}
+
+For a $2$-group $K$ of order $2^b$ we write $d=d(K)$, $V=K/\Phi(K)\cong\mathbb F_2^d$, $A_0=\ker(\operatorname{Aut}K\to\operatorname{GL}(V))$, $|X|_3$ for the $3$-part of an integer $X$, $\mathbf 1_{C}$ for $1$ if the condition $C$ holds and $0$ otherwise, and $N(b,d)$ for the number of groups of order $2^b$ and rank $d$. Put
+\[
+J(k)=\sum_{r=0}^{\lfloor k/2\rfloor}\genfrac{[}{]}{0pt}{}{k}{r}_2\genfrac{[}{]}{0pt}{}{k-r}{r}_2|\operatorname{GL}_r(2)|,\qquad S(j)=\frac{|\operatorname{GL}_j(4)|}{|\operatorname{GL}_j(2)|},\qquad e(b,d)=(b-d)\tbinom{d+1}2+d\tbinom{b-d}2 .
+\]
+
+\begin{lemma}\label{w1:sa-A}
+Let $K$ be a $2$-group. (1) An automorphism of $K$ of odd prime order that is trivial on $V$ is trivial. (2) $A_0$ is a $2$-group and $|\operatorname{Aut}K|_3\le|\operatorname{GL}_d(2)|_3\le|\operatorname{GL}_a(2)|_3$ for $a\ge d$. (3) An automorphism $\alpha$ of order $3$ has image of order $3$ in $\operatorname{GL}(V)$.
+\end{lemma}
+
+\begin{proof}
+(1) Let $\gamma$ have odd prime order $q$ and act trivially on $V$. Each coset $k\Phi(K)$ is $\gamma$-invariant of size prime to $q$, so it contains a fixed point; hence $C_K(\gamma)\Phi(K)=K$ and $C_K(\gamma)=K$ by Theorem~\ref{prelim:burnside-basis}. (2) By (1) and Cauchy's theorem $A_0$ has no element of odd prime order, so $|\operatorname{Aut}K|_3$ divides $|\operatorname{GL}_d(2)|_3$, and $\operatorname{GL}_d(2)$ embeds in $\operatorname{GL}_a(2)$. (3) follows from (1).
+\end{proof}
+
+\begin{lemma}\label{w1:sa-B}
+(1) The number of $B\in\operatorname{GL}_k(2)$ with $B^2=1$ is $J(k)$. (2) Let $V_1=\mathbb F_4^j$ and $\sigma$ the Frobenius of $\mathbb F_4$. The number of $\sigma$-semilinear $B\colon V_1\to V_1$ with $B^2=1$ is $S(j)$.
+\end{lemma}
+
+\begin{proof}
+(1) Write $B=1+T$; then $B^2=1$ if and only if $T^2=0$. Such a $T$ of rank $r$ is fixed by $U=\operatorname{im}T$, a subspace $W=\ker T\supseteq U$ of dimension $k-r$, and an isomorphism $V/W\to U$; the counts are the three factors of $J$. (2) Let $F$ be the fixed space of $B$ and $\omega\in\mathbb F_4\setminus\mathbb F_2$. For $v\in V_1$ the vectors $u_1=v+Bv$ and $u_2=\omega v+\omega^2Bv$ lie in $F$ and $\omega^2u_1+u_2=v$, so $F$ spans $V_1$ over $\mathbb F_4$. A shortest $\mathbb F_4$-relation $\sum\lambda_if_i=0$ with $\lambda_1=1$ among $\mathbb F_2$-independent $f_i\in F$ gives, after applying $B$ and subtracting, a shorter relation, so all $\lambda_i\in\mathbb F_2$, a contradiction. So an $\mathbb F_2$-basis of $F$ is an $\mathbb F_4$-basis of $V_1$ in which $B$ is the coordinatewise Frobenius. Ordered $\mathbb F_4$-bases map onto these $B$, and two bases give the same $B$ exactly when the change of basis has entries in $\mathbb F_2$; this gives $S(j)$.
+\end{proof}
+
+\begin{lemma}\label{w1:sa-F12}
+Let $K$ have order $2^b$ and rank $d$, let $\alpha\in\operatorname{Aut}K$ have odd prime order $p$, and put $f=\operatorname{ord}_p(2)$. Write $V=V_0\oplus V_1$ with $V_0=C_V(\alpha)$ of dimension $h$ and $V_1=[V,\alpha]$ a direct sum of $j\ge1$ non-trivial irreducible $\mathbb F_2\langle\alpha\rangle$-modules, each of dimension $f$, so $d=h+jf$. Then $|C_{A_0}(\alpha)|\,|C_K(\alpha)|\le2^{\max(h+1,j)(b-d)+h}$. For $p=3$ we have $f=2$ and $V_1\cong\mathbb F_4^j$.
+\end{lemma}
+
+\begin{proof}
+Every non-trivial irreducible $\mathbb F_2\langle\alpha\rangle$-module has dimension $f$: it is a sum of eigenspaces over $\overline{\mathbb F}_2$ for a Frobenius orbit $\{\varepsilon^{2^i}\}$ of a primitive $p$-th root of unity $\varepsilon$, and such an orbit has $f$ elements. Let $P_0=K$, $P_{i+1}=[P_i,K]P_i^2$; each $P_i$ is characteristic, $P_1=\Phi(K)$, each $L_i=P_i/P_{i+1}$ is elementary abelian and central in $K/P_{i+1}$, and $\sum_{i\ge1}\dim L_i=b-d$. By Maschke's theorem $L_i=T_i\oplus S_i$ with $T_i=C_{L_i}(\alpha)$ of dimension $t_i$ and $S_i=[L_i,\alpha]$ a sum of $s_i/f$ non-trivial irreducible modules of dimension $f$; put $t=\sum t_i$, $s=\sum s_i$, so $t+s=b-d$. Along $K\supset P_1\supset\cdots$ we get $|C_K(\alpha)|\le|C_V(\alpha)|\prod_i|C_{L_i}(\alpha)|=2^{h+t}$. For $i\ge1$ let $A_i=\{\gamma\in\operatorname{Aut}K:\gamma(k)k^{-1}\in P_i\ \forall k\}$ and $C_i=A_i\cap C_{\operatorname{Aut}K}(\alpha)$; $A_1=A_0$. For $\gamma\in A_i$ the map $k\mapsto\gamma(k)k^{-1}P_{i+1}$ is a homomorphism $\delta_\gamma\colon V\to L_i$, $\alpha$-equivariant if $\gamma\in C_i$, and $\delta_\gamma=\delta_{\gamma'}$ implies $\gamma'^{-1}\gamma\in C_{i+1}$. So $[C_i:C_{i+1}]\le|\operatorname{Hom}_\alpha(V,L_i)|$. Here $\operatorname{Hom}_\alpha(V_0,S_i)=\operatorname{Hom}_\alpha(V_1,T_i)=0$, $\dim\operatorname{Hom}_\alpha(V_0,T_i)=ht_i$, and for irreducible modules $X$, $Y$ of dimension $f$ the space $\operatorname{Hom}_\alpha(X,Y)$ is $0$ or a field with $2^f$ elements (Schur's lemma), so $\dim\operatorname{Hom}_\alpha(V_1,S_i)\le j\cdot\frac{s_i}f\cdot f=js_i$. Hence $[C_i:C_{i+1}]\le2^{ht_i+js_i}$ and $|C_{A_0}(\alpha)|\le2^{ht+js}$. The product is at most $2^{(h+1)t+j(b-d-t)+h}$, which is linear in $t\in[0,b-d]$ and at most $2^{\max(h+1,j)(b-d)+h}$.
+\end{proof}
+
+\begin{lemma}\label{w1:sa-H}
+Let $p$ be a prime and $Q$ a $p$-group of order $p^t$ and rank $d$; write $r(Q)=\dim H^2(Q,\mathbb F_p)$.
+(1) If $Z\le\Phi(Q)\cap Z(Q)$ has order $p$, then $r(Q)\le r(Q/Z)+d$.
+(2) $r(Q)\le\binom{d+1}2+(t-d)d$; hence $r(Q)\le r_{\max}(t)$, where $r_{\max}(0)=0$ and $r_{\max}(t)=\max_{1\le d\le t}\bigl(\binom{d+1}2+d(t-d)\bigr)$ for $t\ge1$.
+(3) For $p=2$: $N(b,b)=1$ and $N(b,d)\le\min\bigl(g(2^b),2^{e(b,d)}\bigr)$ for $d<b$.
+\end{lemma}
+
+\begin{proof}
+(1) $\bar Q=Q/Z$ has rank $d$. In the Lyndon--Hochschild--Serre spectral sequence \cite{HochschildSerre1953}, \cite[VII.6]{Brown1982} of $Z\to Q\to\bar Q$ with coefficients $\mathbb F_p$, inflation $H^1(\bar Q)\to H^1(Q)$ is onto (every homomorphism $Q\to\mathbb F_p$ kills $\Phi(Q)\supseteq Z$), so the transgression $E_2^{0,1}\to E_2^{2,0}$ is injective and $\dim E_\infty^{2,0}=r(\bar Q)-1$; also $\dim E_\infty^{1,1}\le d$ and $\dim E_\infty^{0,2}\le1$. Hence $r(Q)\le r(\bar Q)+d$. (2) Induction on $t-d$ with (1); for $t=d$, $Q\cong C_p^d$ and $r(Q)=\binom{d+1}2$ by the K\"unneth formula. (3) For the count: a group of order $2^{t+1}$ and rank $d$ is a central extension by a subgroup of order $2$ inside the Frattini subgroup of a group of order $2^t$ and rank $d$, and such extensions are classified by $H^2(-,\mathbb F_2)$; telescoping from $N(d,d)=1$ gives the exponent $e(b,d)$.
+\end{proof}
+
+\begin{theorem}\label{w1:sa-u3}
+For every $a\ge1$, with $b=a-1$,
+\begin{multline*}
+g(3\cdot2^a)\le g(2^a)\bigl(|\operatorname{GL}_a(2)|_3+2^a\bigr)\\
++\sum_{d=2}^{b}N(b,d)\,|\operatorname{GL}_d(2)|_3\max_{1\le j\le\lfloor d/2\rfloor}J(d-2j)\,S(j)\,2^{\max(d-2j+1,j)(b-d)+d-2j}.
+\end{multline*}
+\end{theorem}
+
+\begin{proof}
+Let $|G|=3\cdot2^a$, $P\in\operatorname{Syl}_2(G)$, $Q=\langle x\rangle\in\operatorname{Syl}_3(G)$.
+\emph{Case A: $P\trianglelefteq G$.} $G=P\rtimes Q$ is fixed by $P$ and $\sigma=\operatorname{conj}_x|_P$; replacing $\sigma$ by a conjugate in $\operatorname{Aut}P$ we may take $\langle\sigma\rangle$ in a fixed Sylow $3$-subgroup of $\operatorname{Aut}P$, of order at most $|\operatorname{GL}_a(2)|_3$ (Lemma~\ref{w1:sa-A}). At most $g(2^a)|\operatorname{GL}_a(2)|_3$ groups.
+\emph{Case B: $P\ntrianglelefteq G$, $Q\trianglelefteq G$.} $G=Q\rtimes P$ is fixed by $P$ and a homomorphism $P\to\operatorname{Aut}C_3=C_2$; at most $g(2^a)2^a$ groups.
+\emph{Case C: neither is normal.} The action on $G/P$ has image $S_3$ (image $A_3$ would make $P$ normal), so $K=\operatorname{core}_G(P)$ has order $2^b$. Let $M$ be the preimage of $A_3$; by the Frattini argument some $y\in N_G(Q)\setminus M$ exists, $yxy^{-1}=x^{-1}$, $w=y^2\in K$ commutes with $x$, and every element of $G$ is $kx^iy^e$ ($k\in K$, $0\le i\le2$, $0\le e\le1$), with multiplication determined by $\alpha=\operatorname{conj}_x|_K$, $\beta=\operatorname{conj}_y|_K$ and $w$. Here $\alpha\ne1$ (otherwise $Q$ is characteristic in $M=K\times Q$, hence normal in $G$), so $\alpha$ has order $3$ and $d(K)\ge2$; also $\beta\alpha\beta^{-1}=\alpha^{-1}$, $\beta^2=\operatorname{conj}_w$ and $w\in C_K(\alpha)$. Conjugating by $\operatorname{Aut}K$ we take $\alpha$ in a fixed Sylow $3$-subgroup ($\le|\operatorname{GL}_d(2)|_3$ choices). With $V=V_0\oplus V_1$ as in Lemma~\ref{w1:sa-F12}, the image $\bar\beta$ of $\beta$ in $\operatorname{GL}(V)$ is an involution that preserves $V_0$ and $V_1$ and is semilinear on $V_1$, so it has at most $J(h)S(j)$ values (Lemma~\ref{w1:sa-B}); the lifts of $\bar\beta$ inverting $\alpha$ form at most one coset of $C_{A_0}(\alpha)$, and $w\in C_K(\alpha)$; Lemma~\ref{w1:sa-F12} bounds the product. Summing over the kernels $K$ by rank gives the last term.
+\end{proof}
+
+\begin{remark}\label{w1:rem-u3split}
+The case split of Theorem~\ref{w1:sa-u3} is the normal form used for $n=3\cdot2^{m-2}$ in Propositions~\ref{w1:sb-main} and~\ref{w1:sc-main}. Its refinement by the invariants $(d,s,j)$ (Corollary~\ref{w1:sa-u3split}) is evaluated by the scripts.
+\end{remark}
+
+\subsection{Stratified counts of $2$-groups}\label{w1:ss-strata}
+
+For a $2$-group $P$ of order $2^k$ put $P_1=\Phi(P)$, $P_2=P_1^2[P_1,P]$, $V=P/P_1\cong\mathbb F_2^d$, $s=\dim P_1/P_2$, $j=\log_2|P_2|$ (so $d+s+j=k$), $r(P)=\dim H^2(P,\mathbb F_2)$, and let $N(k,d,s,j)$ be the number of groups with these invariants. We identify $H^*(V,\mathbb F_2)$ with the polynomial ring $\mathbb F_2[x_1,\dots,x_d]$ and $S^2(V^*)$ with its degree-$2$ part, of dimension $D=\binom{d+1}2$.
+
+\begin{lemma}\label{w1:sc-1}
+If $P_2=1$, then $r(P)\le\binom{d+1}2+\binom s2$, and $\dim E_\infty^{1,1}\le\binom s2$ in the spectral sequence of $\Phi(P)\to P\to V$.
+\end{lemma}
+
+\begin{proof}
+$Z=\Phi(P)\cong\mathbb F_2^s$ is central, so $E_2^{p,q}=S^p(V^*)\otimes S^q(Z^*)$. Inflation $H^1(V)\to H^1(P)$ is an isomorphism, so the transgression $d_2\colon Z^*\to S^2(V^*)$ is injective, with linearly independent images $q_1,\dots,q_s$, and $\dim E_\infty^{2,0}=D-s$. On $E_2^{0,2}$, $d_2(z_i^{*2})=0$ and $d_2(z_i^*z_k^*)=q_i\otimes z_k^*+q_k\otimes z_i^*$, which are independent, so $\dim E_\infty^{0,2}\le s$. On $E_2^{1,1}=(V^*)^s$, $d_2(\ell_1,\dots,\ell_s)=\sum\ell_iq_i$. Put $q_1,\dots,q_s$ in reduced echelon form for the lexicographic order, with distinct leading monomials $m_1>\dots>m_s$. If $(\ell_i)\ne0$ lies in the kernel and $(i_0,v_0)$ is its leading position, the monomial $v_0m_{i_0}$ must cancel against $v_1m_{i_1}$ for some $i_1>i_0$, and unique factorisation forces $v_0=m_{i_1}/\gcd(m_{i_0},m_{i_1})$. So leading positions are determined by pairs $i_0<i_1$ and $\dim\ker d_2\le\binom s2$. Summing gives the claim.
+\end{proof}
+
+\begin{lemma}\label{w1:sc-2}
+If $s=1$, then $\Phi(P)\cong C_{2^{j+1}}$, $r(P)\le\binom{d+1}2$, $N(d+1,d,1,0)=\sum_{r=1}^d(1+\mathbf 1_{2\mid r})$, $N(d+2,d,1,1)\le768\,d\,2^{2d}$, and $N(d+1+j,d,1,j)\le2^{\binom{d+1}2+4d+3(j+1)}$ for $j\ge2$.
+\end{lemma}
+
+\begin{proof}
+If $\Phi(P)$ were not cyclic, then $[\Phi(P),P]\not\le\Phi(P)^2$, and a quotient $E$ of $P$ has $\Phi(E)\cong C_2^2$ with $Z=[\Phi(E),E]\cong C_2$ central and $\bar P=E/Z$ of invariants $(d,1,0)$. The class of $E$ in $H^2(\bar P,\mathbb F_2)$ restricts to $0$ on $\Phi(\bar P)$ because $\Phi(E)$ splits over $Z$, and $E_\infty^{1,1}(\bar P)=0$ by Lemma~\ref{w1:sc-1}; so the class is inflated from $V$ and $E$ has Frattini class $2$, a contradiction. Hence $\Phi(P)$ is cyclic of order $2^{j+1}$. In the spectral sequence of $\Phi(P)\to P\to V$, $V$ acts trivially on $H^1(\Phi(P))\cong H^2(\Phi(P))\cong\mathbb F_2$, the transgression has image $q\ne0$, multiplication by $q$ is injective on $V^*$, so $r(P)\le(D-1)+0+1$. For $j=0$, $P$ is determined by a non-zero quadratic form up to $\operatorname{GL}_d(2)$, and Dickson's classification gives one orbit for each odd rank and two for each even rank. For $j=1$: $K=C_P(\Phi(P))$ has index at most $2$; on $K$ squaring modulo $2C_4$ is a homomorphism with kernel $W$ of dimension $d_W\in\{d-2,d-1,d\}$, on which squaring is one quadratic form ($\le2d$ orbits); the commutators of at most two coset representatives with $W$ lie in $2C_4$ ($\le2^{2d}$ choices) and three further values in $C_4$ give $64$; altogether $2\cdot3\cdot2d\cdot64\cdot2^{2d}$. For $j\ge2$: $K$ has index at most $4$ ($\le4^d$ actions), $K$ is fixed by a class in $H^2(C_2^{d'},C_{2^{j+1}})\cong C_2^{\binom{d'+1}2}$, the conjugates of the squares of a basis give $\le2^{2d}$ choices and $u_1^2,u_2^2,[u_1,u_2]$ give $\le2^{3(j+1)}$.
+\end{proof}
+
+\begin{lemma}\label{w1:sc-3}
+Let $s\ge2$. (1) If $P_3=P_2^2[P_2,P]=1$, then $r(P)\le\binom{d+1}2+2\binom s2+\binom j2$; for every $j\ge1$, $r(P)\le\binom{d+1}2+2\binom s2+d(j-1)$. (2) For $j\ge2$, $r(P)\le r_{\mathrm{rec}}(d,s,j)$, where $r_{\mathrm{rec}}(d,s,j)$ is the minimum of $\binom{d+1}2+d(s+j)$, $\binom{d+1}2+2\binom s2+d(j-1)$ and $\max_{0\le u\le j}\bigl(\binom{d+1}2-s+E_{11}(s,u)+E_{02}(s,j,u)\bigr)$, with $E_{11}(s,0)=\binom s2$, $E_{11}(s,u)=\binom s2+\max_{1\le a\le\min(u,\binom s2)}\bigl(\binom a2+\binom{u-a}2\bigr)$ for $u\ge1$, $E_{02}(s,j,j)=\binom{s+1}2+(s+1)j$, and $E_{02}(s,j,u)=\max_{1\le s'\le\min(j-u,\binom{s+u+1}2)}r_{\mathrm{rec}}(s+u,s',j-u-s')$ for $u<j$.
+The recursion ends at the base values $r_{\mathrm{rec}}(d,s,j)=\binom{d+1}2$ for $s\le1$ (Lemmas~\ref{w1:sa-H} and~\ref{w1:sc-2}), $r_{\mathrm{rec}}(d,s,0)=\binom{d+1}2+\binom s2$ (Lemma~\ref{w1:sc-1}) and $r_{\mathrm{rec}}(d,s,1)=\binom{d+1}2+2\binom s2$ (item~(1)) for $s\ge2$.
+\end{lemma}
+
+\begin{proof}
+(1) $P_2\cong C_2^j$ is central and $\bar P=P/P_2$ has Frattini class $2$. In the spectral sequence of $P_2\to P\to\bar P$ the transgression of $P_2^*$ is injective with image meeting the inflation of $H^2(V)$ trivially, so $\dim E_\infty^{2,0}=r(\bar P)-j$; $\dim E_\infty^{0,2}\le j$ as in Lemma~\ref{w1:sc-1}; and the kernel of $(\ell_a)\mapsto\sum\ell_a\smile\alpha_a$ on $(V^*)^j$ has dimension at most $\binom s2+\binom j2$, by projecting to $E_\infty^{1,2}(\bar P)$ (which kills the components with $\alpha_a$ outside $F^1$) and to $E_\infty^{2,1}(\bar P)$ modulo the image of $d_2^{0,2}$ (dimension $\binom s2$), with the leading-position argument of Lemma~\ref{w1:sc-1} in position-over-term order. With Lemma~\ref{w1:sc-1} for $r(\bar P)$ this gives the first bound; for general $j$, peel $j-1$ central subgroups of order $2$ inside $P_2$ with Lemma~\ref{w1:sa-H}(1). (2) In the spectral sequence of $N=\Phi(P)\to P\to V$, with $t=d(N)=s+u$ and $M=H^1(N,\mathbb F_2)$, $\dim E_\infty^{2,0}=D-s$. The term $E_\infty^{1,1}$ is bounded along the socle filtration $M_1=M^V\subset M_2\subset\cdots$ of $M$: the first layer contributes at most $\binom s2$ (Lemma~\ref{w1:sc-1}) and a layer of dimension $a$ at most $\binom a2$ by the same leading-position argument; the second layer is dual to $P_2(E)$ for $E=P/(N^2[N,P,P])$ and has dimension at most $\binom s2$, because $[N,N]\le N^2[N,P,P]$. (In $E$, write $\bar N$ for the image of $N$; $[\bar N,E]$ is central, so $[g^2,y]=[g,y]^2=[g,y^2]=1$ for $g\in E$, $y\in\bar N$, and $[[E,E],\bar N]=1$ by the three subgroups lemma; $\bar N$ is generated by squares and commutators, so it is abelian.) this gives $E_{11}(s,u)$. For $E_\infty^{0,2}\subseteq H^2(N)^V$: if $u=j$, $N$ is elementary abelian, $H^2(N)=S^2(M)$, and induction on $\dim M/M^V$ through a $V$-invariant hyperplane $H$ with $S^2(M)/S^2(H)\cong H\oplus\mathbb F_2$ gives $\dim S^2(M)^V\le\binom{s+1}2+(s+1)j$; if $u<j$, $\dim H^2(N)\le\max r_{\mathrm{rec}}(s+u,s',j-u-s')$ by induction on the order.
+\end{proof}
+
+\begin{lemma}\label{w1:sc-4}
+$N(d+s,d,s,0)$ equals the number $N_{\mathrm{cl2}}(d,s)$ of $\operatorname{GL}_d(2)$-orbits on $s$-dimensional subspaces of $S^2(V^*)$, and
+\[
+N_{\mathrm{cl2}}(d,s)\le\Bigl\lfloor\frac1{|\operatorname{GL}_d(2)|}\sum_{[g]}\frac{|\operatorname{GL}_d(2)|}{|C(g)|}F\bigl(D,s,t(g),w(g)\bigr)\Bigr\rfloor,
+\]
+where $[g]$ runs over conjugacy classes, $t(g)=\operatorname{rank}(g-1)$ and $w(g)=\dim\ker(g^2+g+1)$ on $S^2(V^*)$, $F(D,s,0,w)=\genfrac{[}{]}{0pt}{}{D}{s}_2$, and for $t>0$, $F(D,s,t,w)=\min\Bigl(\genfrac{[}{]}{0pt}{}{D}{s}_2,\ \genfrac{[}{]}{0pt}{}{D-t}{s}_2+\sum_{a=0}^{s-2}\genfrac{[}{]}{0pt}{}{D-t}{a}_2B_a\Bigr)$ with $B_a=(2^{D-t}-1)2^{\max(0,D-t-1)}+\frac{2^w-1}3$ if $s-a=2$ and $B_a=\sum_{r=1}^{\lfloor(s-a)/2\rfloor}\genfrac{[}{]}{0pt}{}{D-a}{r}_2$ otherwise.
+\end{lemma}
+
+\begin{proof}
+The first statement is Lemma~\ref{w1:lem-cl2}. By Burnside's lemma it suffices to bound the number of $g$-stable $s$-subspaces $U$ by $F$. By the structure theorem for $\mathbb F_2[x]$-modules, $U=U_1\oplus U_{\ge2}$ with $U_1\subseteq\ker(g-1)$ the sum of the one-dimensional cyclic summands, of dimension $a$, and $U_{\ge2}$ a sum of cyclic summands of dimension at least $2$; $s-a=1$ is impossible. If $s-a=2$, $U_{\ge2}$ is cyclic of dimension $2$ with minimal polynomial $(x+1)^2$ (at most $(2^{D-t}-1)2^{D-t-1}$ choices) or $x^2+x+1$ (a line of $\ker(g^2+g+1)$ over $\mathbb F_4$, $(2^w-1)/3$ choices). If $s-a\ge3$, $U$ is determined by $U_1$ and the subspace of $\mathbb F_2^D/U_1$ spanned by generators of the cyclic summands, of dimension $r\le\lfloor(s-a)/2\rfloor$.
+\end{proof}
+
+\begin{lemma}\label{w1:sc-5}
+Let $N_\alpha(k,d,s,j;j_\alpha)$ be the number of isomorphism classes of pairs $(K,\alpha)$ with $K$ of order $2^k$ and invariants $(d,s,j)$ and $\alpha\in\operatorname{Aut}K$ of order $3$ with $j_\alpha\ge1$ non-trivial blocks on $V$; put $h=d-2j_\alpha$, $D_0=\binom{h+1}2+j_\alpha^2$, $D_1=D-D_0$, $M_1=D_1/2$. Then $N_\alpha\le N(k,d,s,j)|\operatorname{GL}_d(2)|_3$; $N_\alpha(d+s,d,s,0;j_\alpha)\le\sum_{s_0+2s_1=s}\genfrac{[}{]}{0pt}{}{D_0}{s_0}_2\genfrac{[}{]}{0pt}{}{M_1}{s_1}_4$; and for $j\ge1$
+\[
+N_\alpha(k,d,s,j;j_\alpha)\le N_\alpha(k-1,d,s,j-1;j_\alpha)2^{r_0}+\mathbf 1_{j\ge2}N_\alpha(k-2,d,s,j-2;j_\alpha)2^{r_1},
+\]
+with $r_\varepsilon=\min\bigl(r_{\mathrm{rec}},\,D_\varepsilon+r_{\mathrm{rec}}-D+s\bigr)$ evaluated at the smaller group.
+\end{lemma}
+
+\begin{proof}
+The first bound is Lemma~\ref{w1:sa-A}(2) with Sylow's theorem. For $j=0$, by Maschke's theorem $S^2(V^*)=S_0\oplus S_1$ with $\dim_{\mathbb F_2}S_0=D_0$ and $\dim_{\mathbb F_4}S_1=M_1$; the elements of order $3$ of $\operatorname{GL}_d(2)$ with $j_\alpha$ non-trivial blocks are conjugate, so we may take $\bar\alpha$ to be a fixed $\bar\alpha_0$. Every pair $(K,\alpha)$ then gives an $\bar\alpha_0$-invariant $s$-subspace: the subspace of $S^2(V^*)$ attached to $K$ by Lemma~\ref{w1:lem-cl2} does not depend on the choice of lift and is kept by $\alpha$. It splits along $S_0\oplus S_1$, which gives the count. Two lifts of $\bar\alpha_0$ of order $3$ are Sylow $3$-subgroup generators of $A_0\langle\alpha\rangle$, so one is conjugate to the other or to its inverse; an element $\tau\in A_0$ acts trivially on $V$ and $\bar\alpha_0\ne\bar\alpha_0^{-1}$, so the conjugate is never the inverse, and the lifts are conjugate. For $j\ge1$, $\Omega_1(P_2\cap Z(K))$ is non-trivial and $\alpha$-invariant, so it contains an irreducible $\alpha$-invariant $Z$ of order $2$ (trivial action) or $4$ ($\mathbb F_4$-action); $Q=K/Z$ keeps $(d,s,j_\alpha)$ and has $j$ lower by $1$ or $2$. The extension class lies in $H^2(Q,\mathbb F_2)^{\alpha}$ or in the $\omega$-eigenspace, of dimensions bounded by $r_0$ and $r_1$ through the $\alpha$-equivariant spectral sequence of $\Phi(Q)\to Q\to V$, and lifts of $\alpha_Q$ inducing the same action on $Z$ are conjugate under the $2$-group $\operatorname{Hom}(Q,Z)$.
+\end{proof}
+
+\begin{corollary}\label{w1:sa-u3split}
+For every $a\ge1$, $g(3\cdot2^a)$ is at most
+\begin{multline*}
+\sum_dN(a,d)2^d+\sum_{d,s,j,j_\alpha}N_\alpha(a,d,s,j;j_\alpha)\\
++\sum_{d,j_\alpha}\Bigl(\sum_{s,j}N_\alpha(a-1,d,s,j;j_\alpha)\Bigr)J(h)S(j_\alpha)2^{\max(h+1,j_\alpha)(a-1-d)+h},\quad h=d-2j_\alpha .
+\end{multline*}
+\end{corollary}
+
+\begin{proof}
+Cases B, A and C of Theorem~\ref{w1:sa-u3}, with Case A counted by pairs $(P,\alpha)$ and Case C by pairs $(K,\alpha)$ and Lemmas~\ref{w1:sa-B} and~\ref{w1:sa-F12}.
+\end{proof}
+
+\begin{lemma}\label{w1:sc-6}
+Let $K$ be a $2$-group of order $2^b$ and rank $d$, and $Q$ a finite group with a nilpotent normal subgroup $F$ of odd order and a Sylow $2$-subgroup $Q_2$. (1) For an outer action $\bar\theta\colon Q\to\operatorname{Out}K$ we may, up to conjugacy in $\operatorname{Out}K$, take the image of each Sylow subgroup of $F$ in a fixed Sylow subgroup of the centraliser of the images of the previous ones, and $\bar\theta(Q_2)$ in a fixed Sylow $2$-subgroup $\bar T_2$ of $N_{\operatorname{Out}K}(\bar\theta(F))$. (2) If $\bar H=\bar\theta(F)\ne1$ and $\alpha\in\bar H$ has prime order $p$, with $f=\operatorname{ord}_p(2)$, $m$ non-trivial irreducible blocks of dimension $f$ on $V$ and $h=d-mf$, then $|\bar T_2|\le|\operatorname{Aut}\bar H|_2\,2^{\binom h2+f\binom m2+\max(h,m)(b-d)}$. (3) If $\bar\theta(F)=1$, the preimage of $F$ in the extension is $K\times F$ and $F$ is normal in the extension. (4) For every $Q$-module structure on $Z=Z(K)$, $|H^2(Q,Z)|\le|H^2(Q_2,Z)|\le|Z|^{r(Q_2)}$.
+\end{lemma}
+
+\begin{proof}
+(1) Sylow's theorem, once for each prime dividing $|F|$ (for $F=C_{15}$: the image of $C_3$ in a fixed Sylow $3$-subgroup, then the image of $C_5$ in a fixed Sylow $5$-subgroup of its centraliser), and once more for $Q_2$. (2) Lift $\bar H$ to $H\le\operatorname{Aut}K$ by the Schur--Zassenhaus theorem; the Frattini argument maps $N_{\operatorname{Aut}K}(H)$ onto $N_{\operatorname{Out}K}(\bar H)$, whose $2$-part is at most $|\operatorname{Aut}H|_2|C_{\operatorname{Aut}K}(\alpha)|_2$. We bound $|C_{\operatorname{Aut}K}(\alpha)|_2$ as in Lemma~\ref{w1:sa-F12}, for every odd prime $p$. The image of $C_{\operatorname{Aut}K}(\alpha)$ in $\operatorname{GL}(V)$ lies in $C_{\operatorname{GL}(V)}(\bar\alpha)\cong\operatorname{GL}_h(2)\times\prod_k\operatorname{GL}_{m_k}(2^f)$, where $m_k$ is the multiplicity of the $k$-th non-trivial irreducible $\mathbb F_2\langle\alpha\rangle$-module in $V$ and $\sum_km_k=m$; its $2$-part is at most $2^{\binom h2}\prod_k2^{f\binom{m_k}2}\le2^{\binom h2+f\binom m2}$. For the kernel, take the layers $L_i=P_i/P_{i+1}$ of the proof of Lemma~\ref{w1:sa-F12}, with $t_i=\dim C_{L_i}(\alpha)$ and $s_i=\dim[L_i,\alpha]$. The step $C_i\to\operatorname{Hom}_\alpha(V,L_i)$, with $C_i=A_i\cap C_{\operatorname{Aut}K}(\alpha)$, has image of dimension at most $ht_i+\sum_km_kn_{ik}f\le ht_i+ms_i$, where $n_{ik}$ is the multiplicity of the $k$-th irreducible in $L_i$; this also holds when the irreducibles of dimension $f$ are not all isomorphic. Since $\sum_i(t_i+s_i)=b-d$, the kernel part is at most $2^{\max(h,m)(b-d)}$. (3) $\operatorname{Inn}K$ is a $2$-group. (4) Restriction to $Q_2$ is injective on $H^2(Q,Z)$: this group is annihilated by the exponent of $Z$, a power of $2$, and corestriction after restriction is multiplication by the odd index $|Q:Q_2|$ \cite[III.9--10]{Brown1982}; this is the cohomological form of Gasch\"utz's theorem \cite{Gaschutz1952}. Induction along a $Q_2$-composition series of $Z$ with trivial factors gives the second inequality.
+\end{proof}
+
+\subsection{An upper bound for $11\le m\le13$}\label{w1:ss-engine}
+
+For a $p$-group $P$ of rank $d$ and a surjection $\pi\colon F_d\to P$ from the free group with kernel $R$, the \emph{presentation rank} of $P$ is the least number of elements of $R$ whose images span $R/R^p[R,F_d]$ over $\mathbb F_p$, that is, $\dim R/R^p[R,F_d]$.
+It equals $r(P)=\dim H^2(P,\mathbb F_p)$: in the five-term exact sequence $0\to H^1(P)\to H^1(F_d)\to H^1(R)^{F_d}\to H^2(P)\to H^2(F_d)=0$ the first map is an isomorphism because $d=d(P)$, and $H^1(R,\mathbb F_p)^{F_d}=\operatorname{Hom}(R/R^p[R,F_d],\mathbb F_p)$.
+
+\begin{lemma}\label{w1:sb-pres}
+Let $P$ be a $p$-group of rank $d$ and presentation rank at most $r$. (1) The groups $G$ with a central subgroup $C\le\Phi(G)$ of order $p$ and $G/C\cong P$ fall into at most $p^r$ isomorphism classes. (2) If $C\not\le\Phi(G)$, then $G\cong P\times C_p$. (3) Each such $G$ in (1) has presentation rank at most $r+d$.
+\end{lemma}
+
+\begin{proof}
+(1) Lift generators of $P$ to $y_1,\dots,y_d\in G$; they generate $G$ by Theorem~\ref{prelim:burnside-basis}, so $\phi\colon F_d\to G$ is onto with kernel $K\le R$. Since $\phi(R)=C$ is central of exponent $p$, $\phi|_R$ factors through $R/R^p[R,F_d]$ and is determined by its values on the $r$ spanning words; so $K$, and hence $G\cong F_d/K$, takes at most $p^r$ values. (2) $C$ avoids a maximal subgroup $M$ and $G=M\times C$. (3) Choose a basis of $R/R^p[R,F_d]$ consisting of $w_0$ with $\phi(w_0)\ne1$ and $u_1,\dots,u_{r-1}\in K$; then $K/K^p[K,F_d]$ is spanned by $u_1,\dots,u_{r-1}$, $w_0^p$ and $[w_0,x_1],\dots,[w_0,x_d]$.
+\end{proof}
+
+\begin{lemma}\label{w1:sb-cl2pres}
+$C_2^d$ has presentation rank $\binom{d+1}2$. If $P$ is a $2$-group of rank $d$ with $P_2=1$ and $|\Phi(P)|=2^s$, then $P$ has presentation rank at most $\binom{d+1}2+\binom s2$.
+\end{lemma}
+
+\begin{proof}
+The words $x_i^2$ and $[x_i,x_j]$, $i<j$, span the relation module of $C_2^d$. For $P$, the kernel $K$ of $F_d\to P$ has index $2^s$ in the kernel $R_0$ of $F_d\to C_2^d$, and $K/K^2[K,F_d]$ is spanned by $D-s$ words of $K/R_0^2[R_0,F_d]$, the squares $z_a^2$ of a basis $z_1,\dots,z_s$ of $R_0/K$, and the commutators $[z_a,x_i]$. The identities $[x_i^2,x_i]=1$, $[x_i^2,x_j]\equiv[[x_i,x_j],x_i]$ and the Hall--Witt identity show that a linear functional on the span of the $[z_a,x_i]$ gives linear forms $\ell_a$ with $\sum_a\ell_aq_a=0$, where $q_a$ are the squaring forms of $P$; by the leading-monomial argument of Lemma~\ref{w1:sc-1} the span has dimension at most $\binom s2$.
+\end{proof}
+
+\begin{lemma}\label{w1:sb-S1}
+Let $P$ have order $2^{d+1+j}$, rank $d$, $s=1$ and $j\ge1$. Then $\Phi(P)\cong C_{2^{j+1}}$, the subgroup $W=\{x\in C_P(\Phi(P)):x^2\in\Phi(P)^2\}$ is a proper subgroup of $C_P(\Phi(P))$, and, with $c_{\mathrm{lt}}(d')=\sum_{r=0}^{\lfloor(d'-1)/2\rfloor}(1+\mathbf 1_{2r<d'-1})$ for $d'\ge1$ and $c_{\mathrm{lt}}(0)=0$,
+\begin{gather*}
+N(d+2,d,1,1)\le c_{\mathrm{lt}}(d)+2c_{\mathrm{lt}}(d-1)2^{d-1},\\
+N(d+1+j,d,1,j)\le c_{\mathrm{lt}}(d)+5c_{\mathrm{lt}}(d-1)2^{d-1}+4\cdot\mathbf 1_{d\ge2}c_{\mathrm{lt}}(d-2)2^{2(d-2)}\quad(j\ge2).
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+$\Phi(P)$ is cyclic by Lemma~\ref{w1:sc-2}. Let $Z=\Phi(P)=\langle z\rangle$ and $K=C_P(Z)$, of index $2^e$, $e\le1$ for $j=1$ and $e\le2$ for $j\ge2$. If $W=K$, pick generators $w_i$ of $K/Z$ with $w_i^2=1$ and coset generators $u_t$ of $P/K$ acting on $Z$ by $z\mapsto z^{c_t}$, $c_t\ne1$ odd; then $u_t^2\in C_Z(u_t)\le Z^2$, $[u_t,z]\in Z^2$, $[u_t,w_i]\in\Omega_1(Z)\le Z^2$ and $[w_i,w_l]\in\Omega_1(Z)$, and for $e=2$ the normalisation $u_2^2=1$ gives $[u_1,u_2]\in\Omega_1(Z)$; so $P/Z^2$ is elementary abelian and $\Phi(P)\le Z^2<Z$, a contradiction. So $W<K$. In $K$, squaring modulo $Z^2$ is a homomorphism, the commutator form on $W/Z$ is alternating with values in $\Omega_1(Z)$, and choosing a symplectic basis and an element $e_0\in K\setminus W$ with $e_0^2$ generating $Z$ leaves at most $c_{\mathrm{lt}}(\dim K/Z)$ isomorphism types of $K$. The extension from $K$ to $P$ is fixed by the commutators of the $u_t$ with a basis of $K/Z$ (each in $\Omega_1(Z)$, or fixed up to $2$ choices for $e_0$), by $u_t^2$ ($\le2$ choices, or normalised to $1$ when $c_t=2^j+1$), and for $e=2$ by $[u_1,u_2]\in\Omega_1(Z)$; multiplying gives the bounds.
+\end{proof}
+
+\begin{lemma}\label{w1:sb-S2}
+Let $P$ have rank $d\ge2$, $s=2$, $j\ge1$, squaring forms $q_1,q_2$ of $P/P_2$, and let $K_Q=\{(\ell_1,\ell_2)\in(V^*)^2:\ell_1q_1+\ell_2q_2=0\}$. If $K_Q\ne0$, then $q_1=\ell_2m$, $q_2=\ell_1m$ for a non-zero linear form $m$, and $\langle q_1,q_2\rangle$ lies in one of at most $n_{\mathrm{exc}}(d)$ orbits ($n_{\mathrm{exc}}(2)=1$, $n_{\mathrm{exc}}(d)=2$ for $d\ge3$). If $K_Q=0$, then $d(\Phi(P))=2$, $[\Phi(P),P]\le\Phi(P)^2$, $\dim P_2/P_3\in\{1,2\}$, and $r(P)\le D-2+r(\Phi(P))$.
+\end{lemma}
+
+\begin{proof}
+If $\ell_1q_1=\ell_2q_2$ with $q_1,q_2$ independent, then $\ell_1,\ell_2$ are distinct non-zero linear forms, $\ell_2\mid q_1$ by unique factorisation, and $q_1=\ell_2m$, $q_2=\ell_1m$; up to $\operatorname{GL}_d(2)$ either $m\in\langle\ell_1,\ell_2\rangle$, giving $\langle X_1^2,X_1X_2\rangle$, or not ($d\ge3$), giving $\langle X_1X_3,X_2X_3\rangle$. If $K_Q=0$ and $[\Phi(P),P]\not\le\Phi(P)^2$, the quotient argument of Lemma~\ref{w1:sc-2} produces linear forms $(\ell_1,\ell_2)\ne0$ with $\ell_1q_1+\ell_2q_2=0$, a contradiction. In the spectral sequence of $\Phi(P)\to P\to V$, $E_\infty^{1,1}=0$ because $d_2\colon(V^*)^2\to S^3(V^*)$ is injective when $K_Q=0$, which gives $r(P)\le(D-2)+r(\Phi(P))$.
+\end{proof}
+
+The bound $\mathrm{UB}(n)$ is assembled from these lemmas as follows.
+\begin{itemize}
+\item \emph{$2$-groups.} $g(2^k)\le U_2(k)=\sum_{d,s,j}U_2(k;d,s,j)$, where $U_2(k;d,s,j)$ bounds $N(k,d,s,j)$ by Lemma~\ref{w1:sc-4} for $j=0$, Lemmas~\ref{w1:sc-2} and~\ref{w1:sb-S1} for $s=1$, Lemma~\ref{w1:sb-S2} for $s=2$, and otherwise by Lemma~\ref{w1:sb-pres}(1) applied to a central subgroup of order $2$ in $P_2$, with the presentation rank of the quotient bounded by Lemmas~\ref{w1:sb-cl2pres}, \ref{w1:sc-3} and~\ref{w1:sb-pres}(3).
+\item \emph{Odd $p$-groups.} $g(p)=1$, $g(p^2)=2$, $g(p^3)=5$; for $k=d+1$ at most $3(\lfloor d/2\rfloor+1)$ groups (an alternating form of rank $2r$ and the linear $p$-th power map); for larger $k-d$ the minimum of the central-extension count of Lemma~\ref{w1:sb-pres} and the bound $g_d(p^{k-1})p^{(k-d)\binom{d+1}2+d\binom{k-d}2}$ of Lemma~\ref{w1:sa-H} with $p$ in place of $2$.
+\item \emph{Orders $3\cdot2^a$.} Corollary~\ref{w1:sa-u3split} with $U_2$ and Lemma~\ref{w1:sc-5}.
+\item \emph{Other solvable orders.} Let $G$ be solvable and not nilpotent, with Fitting subgroup $F$ of order $f$ and $Q=G/F$, and put $d_p=d(O_p(G))$. Then $Q$ embeds in $\operatorname{Aut}(F/\Phi(F))=\prod_{p\mid f}\operatorname{GL}(d_p,p)$: $\Phi(F)\le\Phi(G)$ since $F$ is normal, and $F/\Phi(G)$ is the Fitting subgroup of $G/\Phi(G)$ and contains its own centraliser there (Gasch\"utz, \cite[III.4.2]{Huppert1967}); so the kernel of the action of $G$ on $F/\Phi(F)$ lies in $F$. The number of groups is at most
+\[
+\sum_Q\sum_F\#\{\text{classes of homomorphisms }Q\to\operatorname{Out}(F)\}\cdot|H^2(Q,Z(F))|,
+\]
+with $\operatorname{Out}(F)=\prod_p\operatorname{Out}(O_p(G))$ and $|\operatorname{Aut}O_p(G)|$ dividing $|\operatorname{GL}(d_p,p)|\,p^{d_p(k_p-d_p)}$, $|O_p(G)|=p^{k_p}$. The homomorphisms are counted layer by layer along the upper Fitting series of $Q$, conjugating each layer into a Sylow subgroup of the normaliser of the image of the previous layers; an orbit step under $C_{\operatorname{Aut}}(H)$ is capped by $|\operatorname{Aut}H|$ for the image $H$ of the previous layers; the count of involutions for $p=3$ uses Lemma~\ref{lem:c2}. The cohomology factor is $|H^2(Q,Z(O_p(G)))|\le|H^2(Q_p,Z(O_p(G)))|\le p^{f_pr_{\max}(e_p)}$, where $Q_p$ is a Sylow $p$-subgroup of $Q$ of order $p^{e_p}$, $|Z(O_p(G))|=p^{f_p}$, restriction is injective because $H^2(Q,Z(O_p(G)))$ is a $p$-group and corestriction after restriction is multiplication by $|Q:Q_p|$, prime to $p$ (\cite[III.9--10]{Brown1982}, \cite{Gaschutz1952}), and a $Q_p$-composition series of $Z(O_p(G))$ has trivial factors (Lemma~\ref{w1:sa-H}). The script also uses five consequences of these facts to drop or cap terms:
+(i) a solvable group $R$ with $O_p(R)=1$ has $|R|_p\le\prod_{r\ne p}|\operatorname{GL}(e_r,r)|_p$, where $r^{e_r}$ is the $r$-part of $|R|$, since $R/F(R)$ acts faithfully on $F(R)/\Phi(F(R))$ (the argument above) and $F(R)$ is a $p'$-group; a layer choice that leaves such an $R$ without this property is dropped;
+(ii) if only one prime $p$ can carry the next layer, of order $p^c$, the order of the rest of $Q$ divides $|\operatorname{GL}(c,p)|$;
+(iii) if $F$ is a $p$-group, $|Q|$ divides $|\operatorname{GL}(d_p,p)|$;
+(iv) a bottom $2$-layer of order $2^c$, $c\ge2$, is split into the elementary abelian case (orbit cap $|\operatorname{GL}(c,2)|$, at most $\iota^c$ images of its generators) and the other case (orbit cap the largest $|\operatorname{Aut}|$ of a non-elementary group of order $2^c$, at most $c-1$ generators);
+(v) each count of homomorphisms is capped directly by $|A|^{\Omega(|Q|)}$, where $A$ is the target group and $\Omega$ counts prime factors with multiplicity.
+For $n=45\cdot2^a$ and $63\cdot2^a$ with a normal $C_p$, the outer actions of the quotient on $O_2(G)$ are counted by this layered count, with the Sylow caps and the order cap $(p-1)|\operatorname{Aut}O_2(G)|$; Lemma~\ref{w1:sc-6} alone does not suffice there.
+\item \emph{Non-solvable orders.} The non-abelian simple groups of order below $8192$ are those of orders $60$, $168$, $360$, $504$, $660$, $1092$, $2448$, $2520$, $3420$, $4080$, $5616$, $6048$, $6072$, $7800$, $7920$ \cite{Hall1972}; a non-solvable $G$ either has $F(G)=1$, and then $\operatorname{Soc}(G)\le G\le\operatorname{Aut}(\operatorname{Soc}(G))$, or is an extension of $F(G)\ne1$ by a non-solvable group of smaller order, counted as above with $d(Q)\le2+\Omega(q/s_{\min})$, which uses the generation by two elements of each simple group in the list and its outer automorphism group \cite{ATLAS1985}.
+\end{itemize}
+The involutions of $\operatorname{Aut}P$ for an odd $p$-group $P$ enter the count of groups $P\rtimes C_2$ through the following lemma.
+For a finite group $X$ let $\iota(X)$ be the number of $x\in X$ with $x^2=1$.
+
+\begin{lemma}[involutory actions]\label{lem:c2}
+Let $p$ be an odd prime, let $P$ be a $p$-group with $d=d(P)\ge1$, and let $T$ be a Sylow $2$-subgroup of $\operatorname{GL}_d(p)$.
+(a) The elements $x\in\operatorname{Aut}(P)$ with $x^2=1$ fall into at most $\iota(T)$ conjugacy classes of $\operatorname{Aut}(P)$, and $\iota(T)\le|T|$.
+(b) There are at most $\iota(T)$ groups of order $2|P|$ with a normal Sylow $p$-subgroup isomorphic to $P$.
+(c) For $p=3$ and $d=1,2,3,4$, $\iota(T)=2,6,12,52$.
+\end{lemma}
+
+\begin{proof}
+(a) Every $x$ with $x^2=1$ is conjugate into a fixed Sylow $2$-subgroup $S$ of $\operatorname{Aut}(P)$. The kernel of $\operatorname{Aut}(P)\to\operatorname{GL}(P/\Phi(P))$ is a $p$-group \cite[5.1.4]{Gorenstein1968}, so $S$ embeds in a conjugate of $T$, and $\iota(S)\le\iota(T)\le|T|$.
+(b) Such a group is $P\rtimes\langle y\rangle$, fixed by the automorphism $x$ induced by $y$, and conjugate automorphisms give isomorphic groups.
+(c) $T$ is $C_2$, $SD_{16}$, $SD_{16}\times C_2$ and $SD_{16}\wr C_2$ for $d=1,2,3,4$. In $SD_{16}=\langle a,b\mid a^8=b^2=1,\,bab=a^3\rangle$, $(a^ib)^2=a^{4i}$, so $\iota=6$; then $\iota(SD_{16}\times C_2)=12$; in the wreath product the base gives $36$ elements and $((u,v)\sigma)^2=(uv,vu)=1$ exactly when $v=u^{-1}$, which gives $16$ more.
+\end{proof}
+
+The bound $d+1$ for these classes holds for elementary abelian $P$ but not in general: for $P=C_3\times C_9\times C_9$ there are $6$ classes.
+
+\begin{lemma}[verified by a script]\label{w1:sb-script}
+The script \texttt{fixes/p22\_m11\_13/p22\_fix\_n3.py} evaluates $\mathrm{UB}(n)$ and $L_{\mathrm{best}}(2^m)$ in exact integer arithmetic, uses no published value of $g$ in any bound, takes the factor of Lemma~\ref{lem:c2} for the groups $P\rtimes C_2$ ($\iota(T)$ for $p=3$, $d\le4$, and $|\operatorname{GL}_d(p)|_2$ otherwise), and asserts $\mathrm{UB}(n)<L_{\mathrm{best}}(2^m)$ for every $n$ with $2^{m-1}<n<2^m$, $n$ not a power of $2$, and $10\le m\le13$ ($7{,}676$ orders). It exits with status~$0$; the least margins are $1.37$, $1.30$, $2.46$ and $1.85$ bits for $m=10,11,12,13$, at $n=972$, $1944$, $3072$ and $5760$.
+\end{lemma}
+
+\begin{proposition}\label{w1:sb-main}
+For $11\le m\le13$ and $2^{m-1}<n<2^m$, $g(n)<g(2^m)$.
+\end{proposition}
+
+\begin{proof}
+For $n$ not a power of $2$, $g(n)\le\mathrm{UB}(n)<L_{\mathrm{best}}(2^m)\le g(2^m)$ by the bullets above, Lemma~\ref{lem:c2} and Lemmas~\ref{w1:sb-script} and~\ref{w1:lem-higman}.
+\end{proof}
+
+\subsection{Narrow even orders for $12\le m\le16$}\label{w1:ss-narrow}
+
+For narrow $n=u\,2^a$ in the top dyadic interval with $12\le m\le16$ we have $u\ge3$ odd and $\lfloor12m/19\rfloor<a\le m-2$; there are $7$, $7$, $15$, $15$, $15$ such orders for $m=12,\dots,16$. For $u=3$ the bound is Corollary~\ref{w1:sa-u3split}. For $5\le u\le31$ we apply Lemma~\ref{w1:sc-6} to $K=O_2(G)$ and $Q=G/K$, which has $O_2(Q)=1$:
+\begin{itemize}
+\item $u=p$ prime: $G$ is solvable (Theorem~\ref{prelim:burnside-paqb}), $F(Q)=C_p$ and $Q=C_p\rtimes C_{2^i}$ with $i\le v_2(p-1)$; the Frattini normal form $kx^ry^e$ of Theorem~\ref{w1:sa-u3}, Lemma~\ref{w1:sc-6} and Lemma~\ref{w1:sa-F12} (for the prime $p$, with $f=\operatorname{ord}_p(2)$ and $j$ the number of non-trivial irreducible summands of $V$) bound the number of groups.
+\item $u\in\{9,25,27\}$: $G$ is solvable; $F(Q)\in\{C_9,C_3^2\}$ with $Q_2$ inside a Sylow $2$-subgroup $SD_{16}$ of $\operatorname{GL}_2(3)$; $F(Q)\in\{C_{25},C_5^2\}$ with $Q_2$ inside $C_4\wr C_2$; for $u=27$ either $|F(Q)|=27$, with $Q_2$ inside $SD_{16}\times C_2$, or $F(Q)=C_3^2$ and $Q/F(Q)\in\{\operatorname{SL}_2(3),\operatorname{GL}_2(3)\}$. The script asserts the subgroup totals $15$, $34$ and $54$ of $SD_{16}$, $C_4\wr C_2$ and $SD_{16}\times C_2$. Their subgroups have rank at most $2$, $3$ and $3$: every subgroup of $SD_{16}$ is cyclic, dihedral, generalised quaternion or semidihedral, and a subgroup $X$ of the other two groups has $d(X)\le d(X\cap B)+1$ for the subgroup $B$ of index~$2$ ($C_4\times C_4$, resp.\ $SD_{16}$). For $u=27$ with $F(Q)=C_3^2$ and $Q/F(Q)\in\{\operatorname{SL}_2(3),\operatorname{GL}_2(3)\}$, when the image of $F$ in $\operatorname{Out}K$ is non-trivial, $Q=\langle F,g_3,Q_2\rangle$ with at most $9$ extension classes of $F$ by $Q/F$ for each $i$, the image of $g_3$ lies in the normaliser of the image of $F$, and the cohomology factor is at most $2^{3b}$.
+\item $u\in\{15,21\}$, $G$ solvable: $F(Q)=C_{15}$ with $Q_2\le C_2\times C_4$, or $C_7\trianglelefteq Q$, and for $u=21$ there are $2$, $4$ and $1$ solvable groups $Q$ with $O_2(Q)=1$ of order $21\cdot2^i$ for $i=0,1,2$ \cite{BEO2002}; $G$ non-solvable: $Q\in\{A_5,S_5\}$ ($u=15$) or $Q\in\{\operatorname{PSL}(2,7),\operatorname{PGL}(2,7)\}$ ($u=21$), each generated by an element of odd order and a $2$-element (checked by the script), which bounds the outer actions by $|\operatorname{GL}_d(2)|_p\,J(d)\,2^{d(b-d)}$, and $|H^2(Q,Z(K))|\le2^{3b}$ by Lemma~\ref{w1:sc-6}(4).
+\end{itemize}
+The number of $K$ of each rank is bounded by the stratified counts of Subsection~\ref{w1:ss-strata} or, for $b\le10$, by the published value $g(2^b)$ \cite{HallSenior1964,JamesNewmanOBrien1990,OBrien1991,EickOBrien1999,BEO2002,Burrell2022}, used only as an upper bound.
+
+\begin{lemma}[verified by a script]\label{w1:sc-script}
+The script \texttt{pieces/P24/verify\_cert\_env\_m12\_16.py} evaluates, in exact integer arithmetic, the bounds of this subsection for the $59$ narrow orders and $L_{\mathrm{best}}(2^m)$, and asserts $\mathrm{UB}(n)<L_{\mathrm{best}}(2^m)$ for each of them. It also checks the class-size sums $\sum_{[g]}|\operatorname{GL}_d(2)|/|C(g)|=|\operatorname{GL}_d(2)|$ for $d\le10$; the bound of Lemma~\ref{w1:sc-4} against a full enumeration of the $651$ planes of $S^2(\mathbb F_2^3)$; and the subgroup and generation facts used above. Its recorded run exits with status~$0$, and the least margins are $9.50$, $14.80$, $13.71$, $7.91$ and $3.43$ bits for $m=12,\dots,16$, each at $n=3\cdot2^{m-2}$.
+\end{lemma}
+
+\begin{proposition}\label{w1:sc-main}
+For $12\le m\le16$ and every narrow even $n$ with $2^{m-1}<n<2^m$, $g(n)<g(2^m)$.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{w1:sc-script} and Lemma~\ref{w1:lem-higman}.
+\end{proof}
+
+\begin{remark}\label{w1:rem-second}
+A second script, \texttt{pieces/P25/verify\_lean\_wall\_repair.py}, bounds the same narrow orders for $10\le m\le16$ without any published value $g(2^k)$; it is an independent check and is not used.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:small}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+Let $2\le m\le16$ and $1\le n<2^m$. If $m\le10$, Lemma~\ref{w1:lem-m6} applies. Let $m\ge11$. By Lemma~\ref{prelim:reduce} there is $k\ge0$ with $2^{m-1}\le2^kn<2^m$ and $g(n)\le g(2^kn)$, so we may assume $2^{m-1}\le n<2^m$. If $n=2^{m-1}$, Lemma~\ref{lem:pow2} gives $g(n)<g(2^m)$. Otherwise $n$ is not a power of $2$. If $m\le13$, Proposition~\ref{w1:sb-main} applies. If $14\le m\le16$: odd $n$ by Theorem~\ref{thm:odd}, wide even $n$ by Theorem~\ref{thm:wide}, and narrow even $n$ by Proposition~\ref{w1:sc-main}.
+\end{proof}
+
+\begin{remark}\label{w1:rem-noncirc}
+Theorem~\ref{thm:odd} uses Theorem~\ref{thm:small} only for $m=11$, which rests on Lemma~\ref{w1:lem-m6} and Proposition~\ref{w1:sb-main}; neither uses Theorem~\ref{thm:odd} or Theorem~\ref{thm:wide}. Theorem~\ref{thm:small} uses Theorems~\ref{thm:odd} and~\ref{thm:wide} only for $14\le m\le16$. Theorem~\ref{thm:wide} does not use Theorem~\ref{thm:small}. So there is no circularity.
+\end{remark}

@@ -1,0 +1,226 @@
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Notation}
+All groups are finite.
+For $n\ge 1$, $g(n)$ is the number of isomorphism classes of groups of order $n$.
+$C_k$ is the cyclic group of order $k$.
+For an integer $n\ge 1$, $v_2(n)$ is the exponent of $2$ in $n$, and we write $n=u\,2^a$ with $a=v_2(n)$ and $u$ odd; $u$ is the \emph{odd part} of $n$.
+Logarithms are to base $2$.
+$\mathbb{F}_2$ is the field with two elements, and $\operatorname{GL}_d(2)$ is the group of invertible $d\times d$ matrices over $\mathbb{F}_2$; its order is
+\[
+  |\operatorname{GL}_d(2)|=\prod_{i=0}^{d-1}\bigl(2^d-2^i\bigr)<2^{d^2}.
+\]
+For a group $G$, $Z(G)$ is the centre, $N_G(X)$ is the normaliser of a subgroup $X$, $\Phi(G)$ is the Frattini subgroup, $d(G)$ is the least number of generators of $G$, $O_p(G)$ is the largest normal $p$-subgroup, and $F(G)$ is the Fitting subgroup.
+
+\subsection{Doubling}
+
+\begin{lemma}\label{lem:double}
+For every integer $n\ge 1$, $g(n)\le g(2n)$.
+\end{lemma}
+
+\begin{proof}
+For a group $G$ of order $n$, the group $G\times C_2$ has order $2n$, and its isomorphism class depends only on that of $G$.
+So $G\mapsto G\times C_2$ defines a map from the isomorphism classes of groups of order $n$ to those of order $2n$.
+We show that it is injective.
+
+Let $G$ and $H$ be groups of order $n$ with $G\times C_2\cong H\times C_2$.
+A finite group is a direct product of finitely many directly indecomposable subgroups (induct on the order).
+Write $G=G_1\times\dots\times G_r$ and $H=H_1\times\dots\times H_s$ with every $G_i$ and every $H_j$ directly indecomposable and nontrivial.
+The group $C_2$ is directly indecomposable, because its order is prime.
+So $G_1\times\dots\times G_r\times C_2$ and $H_1\times\dots\times H_s\times C_2$ are two decompositions of the same finite group into directly indecomposable factors.
+A finite group satisfies the ascending and the descending chain conditions on normal subgroups, so the Krull--Remak--Schmidt theorem (Theorem~\ref{prelim:krs}) applies: $r+1=s+1$, and after a permutation of the factors, corresponding factors are isomorphic.
+Hence the multisets of isomorphism types $\{[G_1],\dots,[G_r],[C_2]\}$ and $\{[H_1],\dots,[H_s],[C_2]\}$ are equal.
+Remove one copy of $[C_2]$ from each: the multisets $\{[G_1],\dots,[G_r]\}$ and $\{[H_1],\dots,[H_s]\}$ are equal.
+Therefore $G\cong H$.
+The map is injective, so $g(n)\le g(2n)$.
+\end{proof}
+
+\begin{lemma}\label{lem:pow2}
+For every integer $a\ge 0$, $g(2^a)\le g(2^{a+1})$.
+If $a\ge 1$, then $g(2^a)<g(2^{a+1})$.
+\end{lemma}
+
+\begin{proof}
+The first claim is Lemma~\ref{lem:double} with $n=2^a$.
+Let $a\ge 1$.
+If $H$ is a group of order $2^a$, every element of $H\times C_2$ has order at most $\max(2^a,2)=2^a$, so $H\times C_2$ is not cyclic.
+Hence the class of $C_{2^{a+1}}$ is not in the image of the injective map $G\mapsto G\times C_2$ of the proof of Lemma~\ref{lem:double}.
+So the image is a proper subset of the classes of groups of order $2^{a+1}$, and $g(2^a)<g(2^{a+1})$.
+\end{proof}
+
+\subsection{Reduction to the top dyadic interval}
+
+\begin{lemma}\label{prelim:reduce}
+Let $m\ge 1$ and let $1\le n<2^m$.
+There is a unique integer $k$ with $0\le k\le m-1$ and $2^{m-1}\le 2^k n<2^m$, and $g(n)\le g(2^k n)$.
+Consequently, if $g(n')<g(2^m)$ for every integer $n'$ with $2^{m-1}\le n'<2^m$, then $g(n)<g(2^m)$ for every integer $n$ with $1\le n<2^m$; the same holds with $\le$ in place of $<$.
+\end{lemma}
+
+\begin{proof}
+The intervals $[2^{m-1-k},2^{m-k})$ for $k=0,1,\dots,m-1$ are pairwise disjoint and their union is $[1,2^m)$.
+So there is exactly one $k$ in this range with $2^{m-1-k}\le n<2^{m-k}$, that is, with $2^{m-1}\le 2^k n<2^m$.
+Applying Lemma~\ref{lem:double} $k$ times gives $g(n)\le g(2n)\le\dots\le g(2^k n)$.
+If $g(2^k n)<g(2^m)$, then $g(n)<g(2^m)$; the same holds for $\le$.
+\end{proof}
+
+\subsection{The partition of the top dyadic interval}
+
+\begin{definition}\label{prelim:def-classes}
+Let $m\ge 1$ and let $n=u\,2^a$ with $u$ odd and $a=v_2(n)$.
+The order $n$ is \emph{odd} if $a=0$.
+It is \emph{wide} (with respect to $m$) if $1\le a\le\lfloor 12m/19\rfloor$.
+It is \emph{narrow} (with respect to $m$) if $a\ge 1$ and $a>12m/19$.
+\end{definition}
+
+\begin{lemma}\label{prelim:partition}
+Let $m\ge 1$ and let $n$ be an integer with $2^{m-1}\le n<2^m$, $n=u\,2^a$ with $u$ odd.
+Then exactly one of the following holds:
+\begin{enumerate}
+\item $n$ is odd;
+\item $n$ is wide;
+\item $n$ is narrow and $u=1$; then $n=2^{m-1}$;
+\item $n$ is narrow and $u\in\{3,5,7\}$;
+\item $n$ is narrow and $u\ge 9$.
+\end{enumerate}
+If $u\ge 3$, then $a\le m-2$.
+\end{lemma}
+
+\begin{proof}
+If $a=0$, $n$ is odd, and it is neither wide nor narrow, because both classes require $a\ge 1$.
+Let $a\ge 1$.
+Since $a$ is an integer, $a\le\lfloor 12m/19\rfloor$ holds if and only if $a\le 12m/19$.
+So exactly one of ``$a\le\lfloor 12m/19\rfloor$'' and ``$a>12m/19$'' holds, and $n$ is either wide or narrow, not both.
+For a narrow $n$, the odd number $u$ is $1$, lies in $\{3,5,7\}$, or is at least $9$, and exactly one of these holds.
+If $u=1$, then $n=2^a$ is a power of $2$ in $[2^{m-1},2^m)$, so $n=2^{m-1}$.
+If $u\ge 3$, then $3\cdot 2^a\le u\,2^a<2^m$, so $2^a<2^m/3<2^{m-1}$ and $a\le m-2$.
+\end{proof}
+
+\begin{remark}\label{prelim:rem-classes}
+For $m\ge 3$, the power $2^{m-1}$ is narrow, since $m-1>12m/19$ is equivalent to $7m>19$.
+So in the top dyadic interval a wide order always has $u\ge 3$ when $m\ge 3$.
+For $m\ge 17$, the orders $3\cdot 2^{m-2}$, $5\cdot 2^{m-3}$ and $7\cdot 2^{m-3}$, which are the orders with $u\in\{3,5,7\}$ in the top dyadic interval, are narrow: $m-3>12m/19$ is equivalent to $7m>57$.
+\end{remark}
+
+\subsection{A lower bound for $g(2^m)$}
+
+The following bound is the construction of Higman \cite{Higman1960}, in an exact form.
+For integers $s\ge r\ge 0$ we use the number of surjective linear maps $\mathbb{F}_2^s\to\mathbb{F}_2^r$, which is $\prod_{i=0}^{r-1}(2^s-2^i)$ (the rows of an $r\times s$ matrix of rank $r$ are $r$ linearly independent vectors of $\mathbb{F}_2^s$).
+
+\begin{lemma}\label{prelim:higman}
+Let $d\ge 1$ and $r\ge 1$ be integers with $r\le s$, where $s=d(d+1)/2$, and let $m=d+r$.
+Then
+\[
+  g(2^m)\ \ge\ \frac{\prod_{i=0}^{r-1}\bigl(2^s-2^i\bigr)}{|\operatorname{GL}_d(2)|\,|\operatorname{GL}_r(2)|}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $V=\mathbb{F}_2^d$ with basis $e_1,\dots,e_d$, and let $W=\mathbb{F}_2^r$.
+Call a bilinear map $B\colon V\times V\to W$ \emph{upper triangular} if $B(e_j,e_i)=0$ for all $i<j$.
+Such a $B$ is determined by its $s$ values $B(e_i,e_i)$ ($1\le i\le d$) and $B(e_i,e_j)$ ($i<j$), and every choice of these $s$ values in $W$ gives one.
+These values define a linear map $\beta_B\colon\mathbb{F}_2^s\to W$.
+Let $\mathcal{S}$ be the set of upper triangular $B$ for which $\beta_B$ is surjective.
+Then $|\mathcal{S}|=\prod_{i=0}^{r-1}(2^s-2^i)$.
+
+For $B\in\mathcal{S}$, let $G_B$ be the set $V\times W$ with the product
+\[
+  (x,w_1)(y,w_2)=\bigl(x+y,\ w_1+w_2+B(x,y)\bigr).
+\]
+Bilinearity of $B$ gives associativity: the products
+\[
+  \bigl((x,w_1)(y,w_2)\bigr)(z,w_3)\quad\text{and}\quad (x,w_1)\bigl((y,w_2)(z,w_3)\bigr)
+\]
+both equal $\bigl(x+y+z,\ w_1+w_2+w_3+B(x,y)+B(x,z)+B(y,z)\bigr)$.
+The identity is $(0,0)$, and the inverse of $(x,w_1)$ is $(x,\ w_1+B(x,x))$.
+So $G_B$ is a group of order $2^{d+r}=2^m$.
+
+The subgroup $N=\{0\}\times W$ is central, and $G_B/N\cong V$ is elementary abelian, so $\Phi(G_B)\le N$.
+For $g=(x,w_1)$ we have $g^2=(0,B(x,x))$, which depends only on $x$; write $Q_B(x)=B(x,x)$.
+For $i<j$, $Q_B(e_i+e_j)+Q_B(e_i)+Q_B(e_j)=B(e_i,e_j)+B(e_j,e_i)=B(e_i,e_j)$.
+So the subgroup generated by the squares contains $\{0\}\times\beta_B(\mathbb{F}_2^s)=N$.
+Since the squares lie in $\Phi(G_B)$, we get $\Phi(G_B)=N$.
+The values of $Q_B$ determine all $s$ values that define $B$; hence $Q_B$ determines $B$.
+
+Let $B,B'\in\mathcal{S}$ and let $\varphi\colon G_B\to G_{B'}$ be an isomorphism.
+Then $\varphi(N)=N$, because $N$ is the Frattini subgroup of both groups.
+So $\varphi$ induces linear isomorphisms $\alpha\colon V\to V$ (on $G_B/N=V$) and $\psi\colon W\to W$ (on $N=W$).
+Applying $\varphi$ to $g^2=(0,Q_B(x))$ for $g=(x,w_1)$ gives $Q_{B'}(\alpha x)=\psi(Q_B(x))$ for all $x\in V$, that is, $Q_{B'}=\psi\circ Q_B\circ\alpha^{-1}$.
+Since $Q_{B'}$ determines $B'$, the element $B'$ is determined by $B$ and the pair $(\alpha,\psi)\in\operatorname{GL}_d(2)\times\operatorname{GL}_r(2)$.
+So for a fixed $B$, at most $|\operatorname{GL}_d(2)|\,|\operatorname{GL}_r(2)|$ elements $B'\in\mathcal{S}$ satisfy $G_{B'}\cong G_B$.
+The groups $G_B$, $B\in\mathcal{S}$, therefore fall into at least $|\mathcal{S}|/(|\operatorname{GL}_d(2)|\,|\operatorname{GL}_r(2)|)$ isomorphism classes, and all of them have order $2^m$.
+\end{proof}
+
+\begin{corollary}\label{prelim:higman-closed}
+Let $Q(m)=\frac{2}{27}m^3-\frac{4}{9}m^2$.
+For every integer $m\ge 4$,
+\[
+  g(2^m)>2^{\,Q(m)+\frac{2}{9}m-\frac{4}{3}},
+\]
+and for every integer $m\ge 16$,
+\[
+  g(2^m)>2^{\,Q(m)+\frac{2}{9}m-\frac{7}{27}}.
+\]
+\end{corollary}
+
+\begin{proof}
+Let $m\ge 4$, $r=\lfloor m/3\rfloor+1$, $d=m-r$ and $s=d(d+1)/2$.
+We have $d\ge r$: for $m=3t$, $d-r=t-2\ge 0$ since $m\ge 6$; for $m=3t+1$, $d-r=t-1\ge 0$; for $m=3t+2$, $d-r=t\ge 1$.
+Since $d\ge r\ge 2$, $s=d(d+1)/2\ge 3d/2>d\ge r$, so $s>r$ and Lemma~\ref{prelim:higman} applies.
+For $0\le i<r<s$,
+\[
+  \frac{2^s-2^i}{2^r-2^i}>2^{s-r},
+\]
+because $2^s-2^i>2^{s-r}(2^r-2^i)=2^s-2^{s-r+i}$ is equivalent to $2^i<2^{s-r+i}$.
+Taking the product over $i$ and using $|\operatorname{GL}_r(2)|=\prod_{i<r}(2^r-2^i)$ and $|\operatorname{GL}_d(2)|<2^{d^2}$, Lemma~\ref{prelim:higman} gives
+\[
+  g(2^m)>2^{E(m)},\qquad E(m)=r(s-r)-d^2.
+\]
+We compute $E(m)-Q(m)$ in the three residue classes of $m$ modulo $3$.
+\begin{itemize}
+\item $m=3t$: $r=t+1$, $d=2t-1$, $s=t(2t-1)$, $E=2t^3-4t^2+t-2$, $Q=2t^3-4t^2$, so $E-Q=\frac{m}{3}-2$.
+\item $m=3t+1$: $r=t+1$, $d=2t$, $s=t(2t+1)$, $E=2t^3-2t^2-t-1$, $Q=2t^3-2t^2-2t-\frac{10}{27}$, so $E-Q=\frac{m}{3}-\frac{26}{27}$.
+\item $m=3t+2$: $r=t+1$, $d=2t+1$, $s=(t+1)(2t+1)$, $E=2t^3-2t-1$, $Q=2t^3-\frac{8}{3}t-\frac{32}{27}$, so $E-Q=\frac{2m}{9}-\frac{7}{27}$.
+\end{itemize}
+In the first class, $\frac{m}{3}-2\ge\frac{2m}{9}-\frac43$ if and only if $m\ge 6$, which holds since $m=3t\ge 4$; and $\frac{m}{3}-2\ge\frac{2m}{9}-\frac{7}{27}$ if and only if $m\ge\frac{47}{3}$, which holds for $m\ge 16$.
+In the second class, $\frac{m}{3}-\frac{26}{27}\ge\frac{2m}{9}-\frac{7}{27}\ge\frac{2m}{9}-\frac43$ for $m\ge 7$, and $\frac{m}{3}-\frac{26}{27}>\frac{2m}{9}-\frac43$ for every $m\ge 0$.
+In the third class, $E-Q=\frac{2m}{9}-\frac{7}{27}>\frac{2m}{9}-\frac43$.
+Both claims follow from $g(2^m)>2^{E(m)}$.
+\end{proof}
+
+\subsection{Outside results}
+We use the following standard results.
+The proofs in later sections cite them at the point of use.
+
+\begin{theorem}[Krull--Remak--Schmidt; {\cite[3.3.8]{Robinson1996}}]\label{prelim:krs}
+Let $G$ be a group that satisfies the ascending and the descending chain conditions on normal subgroups.
+If $G=G_1\times\dots\times G_r=H_1\times\dots\times H_s$ with all $G_i$ and $H_j$ directly indecomposable and nontrivial, then $r=s$ and, after a renumbering of the $H_j$, $G_i\cong H_i$ for every $i$.
+\end{theorem}
+
+\begin{theorem}[Burnside's normal $p$-complement theorem; {\cite[10.1.8]{Robinson1996}}]\label{prelim:burnside-transfer}
+Let $P$ be a Sylow $p$-subgroup of a finite group $G$.
+If $P\le Z(N_G(P))$, then $G$ has a normal $p$-complement: a normal subgroup $K$ with $G=KP$ and $K\cap P=1$.
+\end{theorem}
+
+\begin{theorem}[Burnside's basis theorem; {\cite[5.3.2]{Robinson1996}}]\label{prelim:burnside-basis}
+For a finite $p$-group $P$, $P/\Phi(P)$ is elementary abelian of order $p^{d(P)}$.
+\end{theorem}
+
+\begin{theorem}[Burnside's $p^aq^b$ theorem; {\cite[8.5.3]{Robinson1996}}]\label{prelim:burnside-paqb}
+A group of order $p^aq^b$, with $p$ and $q$ primes, is solvable.
+\end{theorem}
+
+\begin{theorem}[Schur--Zassenhaus; {\cite[9.1.2]{Robinson1996}}]\label{prelim:sz}
+Let $N$ be a normal subgroup of a finite group $G$ with $\gcd(|N|,|G:N|)=1$.
+Then $N$ has a complement in $G$.
+If $N$ or $G/N$ is solvable, all complements of $N$ in $G$ are conjugate.
+\end{theorem}
+
+By the Feit--Thompson theorem below, one of $|N|$ and $|G:N|$ is odd, so the solvability condition in Theorem~\ref{prelim:sz} always holds.
+
+\begin{theorem}[Feit--Thompson \cite{FeitThompson1963}]\label{prelim:ft}
+Every group of odd order is solvable.
+\end{theorem}
+
+Theorem~A of Section~\ref{sec:intro} gives the order of growth only.
+The proof of Theorem~\ref{thm:main} does not use its implied constant: every bound that the proof uses has explicit constants and is proved or cited where it is used.
+Values of $g(n)$ for small $n$ come from the SmallGroups library \cite{BEO2002} and from \cite{EickOBrien1999,Burrell2022}; each section names the values it uses.

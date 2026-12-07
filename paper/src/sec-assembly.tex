@@ -1,0 +1,68 @@
+\section{Proof of the main theorem}\label{sec:assembly}
+
+We prove Theorem~\ref{thm:main} from Section~\ref{sec:prelim} and the family theorems of the sections between it and this one.
+Table~\ref{tab:assembly} lists, for each result, the part of its statement that the proof below uses.
+The proof below uses each result directly only for the range of $m$ and the class of $n$ in its row; Theorems~\ref{thm:odd} and~\ref{thm:wide} are also used inside the proofs of Theorems~\ref{thm:small}, \ref{thm:cascade} and~\ref{thm:tail}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The results used in the proof of Theorem~\ref{thm:main}. In every row the conclusion is $g(n)<g(2^m)$. In the rows for $17\le m\le 41$, $n$ lies in the top dyadic interval $2^{m-1}<n<2^m$ and $n=u\,2^a$ with $u$ odd.}\label{tab:assembly}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Range of $m$ used & Orders $n$ used \\
+\midrule
+Theorem~\ref{thm:small} & $2\le m\le 16$ & $1\le n<2^m$ \\
+Theorem~\ref{thm:tail} & $m\ge 121$ & $1\le n<2^m$ \\
+Theorem~\ref{thm:cascade} (uses Theorem~\ref{thm:tail}) & $42\le m\le 120$ & $1\le n<2^m$ \\
+Theorem~\ref{thm:odd} & $17\le m\le 41$ & $n$ odd \\
+Theorem~\ref{thm:wide} & $17\le m\le 41$ & $n$ wide \\
+Theorem~\ref{thm:P} & $17\le m\le 41$ & $n$ narrow, $u\in\{3,5,7\}$ \\
+Theorem~\ref{thm:window} & $17\le m\le 41$ & $n$ narrow, $u\ge 9$ \\
+Lemma~\ref{lem:pow2} & $m\ge 2$ & $n=2^{m-1}$ \\
+Lemma~\ref{prelim:reduce} (uses Lemma~\ref{lem:double}) & $m\ge 1$ & $1\le n<2^{m-1}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $m\ge 0$ and $1\le n\le 2^m$.
+If $n=2^m$, then $g(n)=g(2^m)$ and there is nothing to prove.
+So let $n<2^m$; then $m\ge 1$.
+We show that $g(n)\le g(2^m)$, and that $g(n)<g(2^m)$ when $m\ge 2$.
+
+\emph{The case $m=1$.}
+Then $n=1$.
+The trivial group is the only group of order $1$, and a group of prime order is cyclic, so $g(1)=g(2)=1$.
+Hence $g(1)\le g(2)$, with equality.
+
+\emph{The case $2\le m\le 16$.}
+Theorem~\ref{thm:small} gives $g(n)<g(2^m)$.
+
+\emph{The case $m\ge 42$.}
+If $m\ge 121$, Theorem~\ref{thm:tail} gives $g(n)<g(2^m)$.
+If $42\le m\le 120$, Theorem~\ref{thm:cascade} gives $g(n)<g(2^m)$; its proof uses Theorem~\ref{thm:tail}, whose proof does not use Theorem~\ref{thm:cascade}.
+
+\emph{The case $17\le m\le 41$.}
+By Lemma~\ref{prelim:reduce}, it is enough to prove $g(n')<g(2^m)$ for every $n'$ with $2^{m-1}\le n'<2^m$.
+Let $n'$ be such an integer and write $n'=u\,2^a$ with $u$ odd.
+By Lemma~\ref{prelim:partition}, exactly one of the following holds, and in each case the inequality follows.
+\begin{enumerate}
+\item $n'$ is odd. Then $g(n')<g(2^m)$ by Theorem~\ref{thm:odd}.
+\item $n'$ is wide, that is, $1\le a\le\lfloor 12m/19\rfloor$. Then $g(n')<g(2^m)$ by Theorem~\ref{thm:wide}.
+\item $n'$ is narrow and $u=1$. Then $n'=2^{m-1}$, and $g(2^{m-1})<g(2^m)$ by Lemma~\ref{lem:pow2} with $a=m-1\ge 1$.
+\item $n'$ is narrow and $u\in\{3,5,7\}$. Then $g(n')<g(2^m)$ by Theorem~\ref{thm:P}.
+\item $n'$ is narrow and $u\ge 9$. Then $g(n')<g(2^m)$ by Theorem~\ref{thm:window}.
+\end{enumerate}
+Since the five cases cover every $n'$ in $[2^{m-1},2^m)$, Lemma~\ref{prelim:reduce} gives $g(n)<g(2^m)$ for every $1\le n<2^m$.
+
+The cases $m=1$, $2\le m\le 16$, $17\le m\le 41$ and $m\ge 42$ cover every $m\ge 1$.
+In each case with $m\ge 2$ we obtained $g(n)<g(2^m)$ for $1\le n<2^m$, and for $m=1$ we obtained $g(1)=g(2)$.
+This proves Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{remark}\label{assembly:rem-top}
+In the case $17\le m\le 41$ the proof applies Theorems~\ref{thm:odd}, \ref{thm:wide}, \ref{thm:P} and~\ref{thm:window} only to orders in the top dyadic interval $[2^{m-1},2^m)$.
+An order $n<2^{m-1}$ is first moved into this interval by doubling (Lemma~\ref{prelim:reduce}); doubling changes $v_2$, so the class of $2^k n$ in Lemma~\ref{prelim:partition} can differ from that of $n$.
+By Remark~\ref{prelim:rem-classes}, the orders with $u\in\{3,5,7\}$ in the top dyadic interval are $3\cdot 2^{m-2}$, $5\cdot 2^{m-3}$ and $7\cdot 2^{m-3}$, and all three are narrow for $m\ge 17$.
+\end{remark}
